@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>Tích hợp dạy học STEM – Khoa học lớp 4</title><style>
+:root{--blue:#2f80ed;--blue2:#eaf4ff;--ink:#17324d;--muted:#637589;--line:#dbe6f0;--ok:#198754;--bad:#d33;--bg:#f5f9fd}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}.app{max-width:900px;margin:auto;padding:14px}.screen{display:none}.screen.active{display:block}.hero,.card,.panel,.question,.sim,.idea-card,.summary{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px #17324d10}.hero{overflow:hidden}.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.hero-body{padding:20px}.eyebrow{font-weight:700;color:var(--blue)}h1{font-size:32px;line-height:1.12;margin:8px 0}h2{margin:0;font-size:22px}h3{margin-top:0}.pill{display:inline-block;padding:7px 12px;border-radius:99px;background:var(--blue2);color:#1668c7;font-weight:700}.muted{color:var(--muted)}.namebox{margin:14px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px}.namebox label,.idea label{display:block;font-weight:700;margin-bottom:6px}.namebox input,input[type=text],textarea{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:12px;font-size:16px;background:#fff}.btn{border:0;border-radius:13px;padding:13px 17px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;min-height:46px}.btn.secondary{background:#edf3f8;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.student{font-size:14px;color:#527087}.titlebar{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;padding:14px 16px;border-radius:16px;border:1px solid var(--line);margin-bottom:12px}.counter{font-size:13px;font-weight:700;color:#527087;white-space:nowrap}.progress{height:7px;background:#e5edf5;border-radius:9px;overflow:hidden;margin-bottom:14px}.progress b{display:block;height:100%;background:var(--blue)}.panel,.card,.question,.sim,.idea-card,.summary{padding:18px;margin-bottom:12px}.option{display:block;padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer;background:#fbfdff}.option input{margin-right:8px}.feedback{margin-top:10px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}.answer{font-weight:800}.explain{margin-top:8px;padding:10px;border-radius:10px;background:#f2f7fb;color:#37556d;font-weight:400}.video{background:#000;border-radius:16px;overflow:hidden}.video iframe,.video video{display:block;width:100%;aspect-ratio:16/9;border:0}.note{padding:12px;background:#fff7df;border:1px solid #f2df9b;border-radius:12px;margin-top:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){
+.grid2{grid-template-columns:1fr}
+h1{font-size:27px}
+.panel,.card,.question,.sim,.idea-card,.summary{padding:14px}
+.warning,.explain,.feedback,.note{width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;word-break:normal;line-height:1.55}
+.layerbox{padding:8px;overflow:hidden}
+.layer{font-size:15px;min-height:58px;white-space:normal;overflow-wrap:anywhere;word-break:break-word;padding:14px 12px;box-sizing:border-box}
+.idea-materials{display:grid;grid-template-columns:1fr;gap:8px}
+.material-btn,.slot-btn{width:100%;min-height:50px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto;position:relative;z-index:2}
+#s16 .panel{min-width:0;overflow:hidden}
+#s16 #layerDetail{font-size:15px;min-width:0}
+#s16 #layerDetail .warning{margin-top:10px}
+#s19 .panel{min-width:0;overflow:hidden}
+#s19 .material-btn{white-space:normal;text-align:left;line-height:1.4}
+#s19 .slot-btn{white-space:normal;line-height:1.4}
+}.scene{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.cup{height:170px;border:4px solid #a7b9c9;border-top:0;border-radius:0 0 30px 30px;position:relative;background:linear-gradient(#fff 0 20%,#ffe1a8 20%);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}.room{padding:16px;background:#f5f9fd;border-radius:15px}.sim-controls{display:flex;gap:8px;flex-wrap:wrap}.sim-controls .btn{margin-top:0}.tempbig{text-align:center;font-size:30px;font-weight:800}.bar{height:16px;background:#e5edf5;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#ffb84d;width:0}.spoons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.spooncard{border:1px solid var(--line);padding:14px;border-radius:15px;background:#fbfdff}.spoonicon{font-size:44px}.material-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.material{padding:13px;border:2px dashed #c9d8e6;border-radius:14px;background:#fff;cursor:pointer}.material.picked{border-color:var(--blue);background:var(--blue2)}.dropgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.drop{min-height:130px;border:2px dashed #b9c9d8;border-radius:15px;padding:12px;background:#f9fcff}.drop h4{margin:0 0 8px}.placed{display:inline-block;padding:8px 10px;margin:4px;border-radius:10px;background:#eaf4ff;border:1px solid #bdd9f6}.layerbox{border:2px solid #b9c9d8;border-radius:18px;padding:12px;background:#fff}.layer{padding:16px;margin:8px 0;border-radius:13px;border:2px dashed #c7d5e2;text-align:center;min-height:58px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}.layer.active{border-color:var(--blue);background:var(--blue2)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.idea textarea{resize:vertical}.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#eef6ff;margin:3px}.nav{display:flex;gap:8px;margin-top:12px}.nav .btn{flex:1}.success{padding:14px;border-radius:14px;background:#ecfbf2;border:1px solid #bde8ca}.warning{display:block;width:100%;max-width:100%;padding:14px;border-radius:14px;background:#fff7df;border:1px solid #f2df9b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.55;box-sizing:border-box}.small{font-size:14px;padding:10px}
+/* Thanh điều hướng 4 giai đoạn */
+.stage-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(900px,calc(100% - 20px));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 4px;padding:8px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px #17324d18;backdrop-filter:blur(10px)}
+.stage-btn{border:0;border-radius:14px;min-height:58px;padding:8px 6px;background:#eef4f9;color:#35566f;font-weight:700;font-size:14px;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.stage-btn .stage-icon{font-size:18px;line-height:1}
+.stage-btn.active{background:#4aa0dc;color:#fff;box-shadow:inset 0 -2px 0 #368cc8}
+.stage-btn.done{background:#eaf6ff;color:#236b9f}
+.stage-btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:650px){.stage-nav{position:fixed;bottom:6px;gap:6px;padding:6px;border-radius:16px}.stage-btn{min-height:54px;font-size:12px;padding:7px 3px;flex-direction:column;gap:2px}.stage-btn .stage-icon{font-size:17px}}
+
+
+.cupvisual{height:78px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:4px}.cupdraw{position:relative;width:72px;height:58px;border:3px solid #7a8791;border-top:0;border-radius:0 0 14px 14px;background:linear-gradient(to top,#b9e7ff 0 55%,transparent 55%);}.cupdraw:before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:8px;border:3px solid #7a8791;border-radius:50%;background:#fff}.spoon-metal,.spoon-wood{position:absolute;width:5px;height:62px;top:-48px;left:34px;border-radius:5px;transform:rotate(10deg);transform-origin:bottom}.spoon-metal{background:#9ca5ab}.spoon-wood{background:#b87945}.wood-spoon{filter:saturate(.75)}
+
+/* Điều hướng: nút quay lại giữ nguyên trong đầu trang; nút tiếp tục nằm cạnh nút thao tác */
+.back-btn{margin:0 0 12px 0!important;box-shadow:none}
+.action-row{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.action-row .btn{margin-top:0}
+.next-step{display:inline-block;margin-top:0;opacity:.45;cursor:not-allowed}
+.next-step.ready{display:inline-block;opacity:1;cursor:pointer}
+.lesson-menu{display:grid;gap:12px}.lesson-menu .btn{background:#e4f1ff;color:#155b9b;border:1px solid #9fc9f2;border-left:6px solid #2f80ed;box-shadow:0 3px 10px #2f80ed18;padding:16px 18px;text-align:left}.lesson-menu .btn:nth-child(2){background:#e7f6ee;color:#176b45;border-color:#a9ddbf;border-left-color:#36a269}.lesson-menu .btn:nth-child(3){background:#fff0df;color:#89500e;border-color:#f0c995;border-left-color:#e49a36}.lesson-menu .btn:disabled{opacity:.55}.lesson-menu .btn:not(:disabled):hover{filter:brightness(.97)}.lesson-menu small{display:block;margin-top:4px;color:inherit;opacity:.78}.app{padding-bottom:90px}.activity-img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:16px;margin:14px auto;background:#fff}.activity-img + *{margin-top:10px}</style></head><body><main class="app">
+<nav aria-label="Điều hướng chính" class="stage-nav">
+<button class="stage-btn" id="stageHome" onclick="stageGo(1)"><span class="stage-icon">🏠</span><span>Trang chủ</span></button>
+<button class="stage-btn" id="stageLearning" onclick="stageGo(22)"><span class="stage-icon">📚</span><span>Học tập</span></button>
+<button class="stage-btn" id="stageReview" onclick="stageGo(24)"><span class="stage-icon">📝</span><span>Ôn tập</span></button>
+<button class="stage-btn" id="stageExpand" onclick="stageGo(25)"><span class="stage-icon">🌱</span><span>Mở rộng</span></button>
+</nav>
+<section class="screen active" id="s1"><div class="hero"><img alt="Vật dẫn nhiệt tốt, vật dẫn nhiệt kém" src="home.jpg"/><div class="hero-body"><div class="eyebrow">MÔN: KHOA HỌC LỚP 4</div><h1>Tích hợp dạy học STEM</h1><span class="pill">🔎 Khám phá nhiệt và vật liệu</span></div></div><div class="namebox"><label for="studentName">👤 Tên học sinh</label><input id="studentName" placeholder="Nhập tên hoặc mã học sinh"/><label for="studentClass" style="display:block;font-weight:700;margin:12px 0 6px">🏫 Lớp</label><input id="studentClass" placeholder="Ví dụ: 4A1"/></div><button class="btn" onclick="start()">Bắt đầu ›</button></section>
+
+<section class="screen" id="s22"><div class="titlebar"><div><div class="student">KHU VỰC HỌC TẬP</div><h2>📚 Học tập</h2></div></div><div class="panel"><h3>Các bài học</h3><p class="muted">Chọn bài học để bắt đầu khám phá kiến thức.</p><button class="btn" onclick="openLessonMenu()" style="width:100%;text-align:left">📘 Bài 1 – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém　›</button></div></section>
+<section class="screen" id="s23"><div class="titlebar"><div><div class="student">HỌC TẬP · BÀI 1</div><h2>📘 Bài 1 – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém</h2></div></div><div class="panel"><p>Em học theo đúng trình tự 3 bước dưới đây. Mỗi bước sẽ mở phần tiếp theo sau khi em hoàn thành nội dung trước đó.</p><div class="lesson-menu"><button class="btn" id="lessonChallenge" onclick="openLessonStage(2)" style="width:100%;text-align:left">① 🎯 Thử thách <small class="muted" id="challengeStatus">Bắt đầu bài học</small></button><button class="btn" id="lessonExplore" onclick="openLessonStage(6)" style="width:100%;text-align:left">② 🔎 Khám phá <small class="muted" id="exploreStatus">Mở sau khi hoàn thành Thử thách</small></button><button class="btn" id="lessonIdea" onclick="openLessonStage(18)" style="width:100%;text-align:left">③ 💡 Ý tưởng <small class="muted" id="ideaStatus">Mở sau khi hoàn thành Khám phá</small></button></div></div></section>
+<section class="screen" id="s24">
+  <div class="titlebar"><div><div class="student">KHU VỰC ÔN TẬP</div><h2>📝 Ôn tập (Ôn tập 1 &amp; Ôn tập 2)</h2></div><span class="counter" id="reviewCounter">20 câu</span></div>
+  <div class="subtabs">
+    <button type="button" class="tab-btn active" id="tabRev1" onclick="switchReviewSet(1)">Ôn tập 1 (10 câu)</button>
+    <button type="button" class="tab-btn" id="tabRev2" onclick="switchReviewSet(2)">Ôn tập 2 (10 câu)</button>
+  </div>
+  <div class="score-box" id="reviewScoreBox">Điểm phần ôn tập hiện tại: 0 / 20 câu hoàn thành</div>
+  <div id="reviewContainer"></div>
+</section>
+<section class="screen" id="s25">
+  <div class="titlebar"><div><div class="student">KHU VỰC MỞ RỘNG</div><h2>🔎 Khoa học quanh ta – Tìm hiểu &amp; triển khai sâu</h2></div><span class="counter">Mở rộng</span></div>
+  <div class="panel">
+    <h3>Kiến thức về nhiệt còn được ứng dụng ở đâu?</h3>
+    <p class="muted">Những điều thú vị có thể em chưa biết! <b>HS ấn vào từng ảnh để tìm hiểu.</b></p>
+    <div class="expand-grid">
+      <div class="expand-card active" id="cardRoof" onclick="selectExpandTopic('roof')">
+        <img src="roof_insulation.png" alt="Ngôi nhà mát hơn – Vật liệu cách nhiệt trong xây dựng"/>
+        <b>Ngôi nhà mát hơn</b>
+        <div class="muted">Khám phá vật liệu cách nhiệt trong xây dựng.</div>
+      </div>
+      <div class="expand-card" id="cardGlass" onclick="selectExpandTopic('glass')">
+        <img src="double_glass.png" alt="Cửa kính hai lớp – Vai trò của khoảng không khí"/>
+        <b>Cửa kính hai lớp</b>
+        <div class="muted">Khám phá vai trò của khoảng không khí.</div>
+      </div>
+    </div>
+  </div>
+  <div class="expand-detail" id="expandDetailBox"></div>
+</section>
+<section class="screen" id="s2"><div class="titlebar"><div><div class="student" id="b2"></div><h2>🔥 Thử thách – Đặt vấn đề</h2></div><span class="counter">1/4</span></div><div class="video"><video controls="" id="video1" playsinline="" preload="metadata"><source src="video1.mp4" type="video/mp4"/>Trình duyệt của em không hỗ trợ video.</video></div><div class="note">▶ Hãy xem hết video trước khi sang phần câu hỏi.</div><div class="panel"><b>Thử thách:</b> Xác định vấn đề thực tế và suy nghĩ cách giúp chai sữa giữ ấm được lâu hơn.</div><button class="btn continue-btn" disabled="" id="videoNext" onclick="completeTo(3)">Xem hết video để tiếp tục</button></section>
+<section class="screen" id="s3"><div class="titlebar"><div><div class="student" id="b3"></div><h2>Thử thách – Câu hỏi</h2></div><span class="counter">2/4</span></div><div class="question"><p><b>1. Trong video, Lan gặp vấn đề gì?</b></p><label class="option"><input name="ch1" type="radio" value="Sữa ấm đã nguội đi sau một thời gian"/> Sữa ấm đã nguội đi sau một thời gian.</label><label class="option"><input name="ch1" type="radio" value="Chai sữa quá nặng"/> Chai sữa quá nặng.</label><label class="option"><input name="ch1" type="radio" value="Chai sữa bị mất"/> Chai sữa bị mất.</label></div><div class="question"><p><b>2. Theo em, vì sao chai sữa ấm lại nguội dần?</b></p><input id="ch2" placeholder="Nhập câu trả lời ngắn của em" type="text"/></div><div class="question"><p><b>3. Để giúp bình/chai sữa giữ ấm được lâu hơn, em nghĩ nên thiết kế sản phẩm nào?</b></p><label class="option"><input name="ch3" type="radio" value="Một chiếc khay để đồ uống"/> Một chiếc khay để đồ uống</label><label class="option"><input name="ch3" type="radio" value="Một chiếc túi/hộp giữ nhiệt mini"/> Một chiếc túi/hộp giữ nhiệt mini</label><label class="option"><input name="ch3" type="radio" value="Một quai xách bằng nhựa"/> Một quai xách bằng nhựa</label></div><div class="success" id="challengeConclusion" style="display:none;margin-top:12px"><p><b>Các em đã xác định được vấn đề mà Lan gặp phải rồi!</b></p><p>Vậy Lan và Minh sẽ làm gì để giúp chai sữa giữ ấm được lâu hơn?</p><p>Hãy cùng xem hai bạn đến gặp cô giáo và nhận thử thách tiếp theo nhé!</p></div><button class="btn continue-btn" id="challengeBtn" onclick="recordChallengeAll()">Ghi nhận câu trả lời ›</button></section>
+<section class="screen" id="s6"><div class="titlebar"><div><div class="student" id="b6"></div><h2>🔎 Khám phá – Video 2</h2></div><span class="counter">Chuẩn bị khám phá</span></div><div class="panel"><b>Xem video 2 trước khi khám phá kiến thức nền.</b><p class="muted">Video ngắn giới thiệu 3 điều chúng ta sẽ tìm hiểu: hướng truyền nhiệt, sự khác nhau giữa vật liệu và cấu tạo túi/hộp giữ nhiệt.</p></div><div class="video"><video controls="" id="video2" playsinline="" preload="metadata"><source src="video2.mp4" type="video/mp4"/>Trình duyệt của em không hỗ trợ video.</video></div><div class="feedback" id="video2fb"></div><div class="panel"><h3>Sau video 2, em sẽ khám phá:</h3><p>1. Nhiệt truyền như thế nào?</p><p>2. Các vật liệu truyền nhiệt có giống nhau không?</p><p>3. Hộp giữ nhiệt cần những bộ phận và vật liệu có đặc điểm gì?</p></div><button class="btn continue-btn" disabled="" id="video2next" onclick="completeTo(7)">Xem video để mở Nhiệm vụ 1</button></section>
+<section class="screen" id="s7"><div class="titlebar"><div><div class="student" id="b7"></div><h2>Nhiệm vụ 1 – Khám phá tính dẫn nhiệt của vật</h2></div><span class="counter">1/5</span></div><div class="panel"><h3>Tình huống: Dự đoán</h3><p>Trong một cốc nước ấm, người ta đặt ba chiếc thìa có cán làm bằng ba vật liệu khác nhau: <b>kim loại, gỗ và nhựa</b>.</p><p>Theo em, nếu để một lúc, cán thìa nào sẽ nóng lên nhanh hơn?</p><label class="option"><input name="n1pred" type="radio" value="Cán thìa kim loại."/> Cán thìa kim loại.</label><label class="option"><input name="n1pred" type="radio" value="Cán thìa gỗ."/> Cán thìa gỗ.</label><label class="option"><input name="n1pred" type="radio" value="Cán thìa nhựa."/> Cán thìa nhựa.</label><div class="feedback" id="n1predfb"></div></div><button class="btn continue-btn" onclick="saveN1Pred()">Ghi nhận dự đoán ›</button></section>
+<section class="screen" id="s8"><div class="titlebar"><div><div class="student" id="b8"></div><h2>Nhiệm vụ 1 – Đề xuất cách làm thí nghiệm</h2></div><span class="counter">2/5</span></div><div class="panel"><p>Để kiểm tra dự đoán của mình, em hãy suy nghĩ xem chúng ta cần tiến hành thí nghiệm như thế nào để biết cán thìa làm bằng vật liệu nào nóng lên nhanh hơn?</p><p><b>Dụng cụ:</b> Một cốc nước ấm; một chiếc thìa kim loại; một chiếc thìa gỗ; một chiếc thìa nhựa; đồng hồ đếm ngược.</p></div><div class="question"><p><b>Câu hỏi 1: Em sẽ đặt các chiếc thìa như thế nào?</b></p><label class="option"><input name="n1q1" type="radio" value="A"/> A. Đặt mỗi chiếc thìa vào một cốc nước có nhiệt độ khác nhau.</label><div class="feedback" id="n1q1A"></div><label class="option"><input name="n1q1" type="radio" value="B"/> B. Đặt cả ba chiếc thìa vào cùng một cốc nước ấm.</label><div class="feedback" id="n1q1B"></div><label class="option"><input name="n1q1" type="radio" value="C"/> C. Chỉ đặt một chiếc thìa vào nước ấm rồi quan sát.</label><div class="feedback" id="n1q1C"></div></div><button class="btn" onclick="checkN1Q1()">Kiểm tra câu trả lời ›</button></section>
+<section class="screen" id="s9"><div class="titlebar"><div><div class="student" id="b9"></div><h2>Nhiệm vụ 1 – Đề xuất cách làm thí nghiệm</h2></div><span class="counter">3/5</span></div><div class="question"><p><b>Câu hỏi 2: Để kết quả so sánh công bằng, em cần lưu ý điều gì?</b></p><label class="option"><input name="n1q2" type="radio" value="A"/> A. Sử dụng các thìa có kích thước gần giống nhau, nhúng vào nước ở cùng độ sâu và quan sát trong cùng khoảng thời gian.</label><div class="feedback" id="n1q2A"></div><label class="option"><input name="n1q2" type="radio" value="B"/> B. Sử dụng các thìa có kích thước khác nhau và quan sát trong những khoảng thời gian khác nhau.</label><div class="feedback" id="n1q2B"></div><label class="option"><input name="n1q2" type="radio" value="C"/> C. Thay đổi nhiệt độ nước ở mỗi lần thử nghiệm.</label><div class="feedback" id="n1q2C"></div></div><button class="btn" onclick="checkN1Q2()">Kiểm tra câu trả lời ›</button></section>
+<section class="screen" id="s10"><div class="titlebar"><div><div class="student" id="b10"></div><h2>Nhiệm vụ 1 – Xem video thí nghiệm</h2></div><span class="counter">4/5</span></div><div class="panel"><p>“Bây giờ, hãy cùng quan sát một thí nghiệm để kiểm chứng dự đoán và cách làm mà em vừa đề xuất nhé!”</p></div><div class="video"><video controls="" id="n1video" playsinline="" preload="metadata"><source src="video_n1_thi_nghiem_moi.mp4" type="video/mp4"/>Trình duyệt của em không hỗ trợ video.</video></div><div class="question"><p><b>Câu hỏi 1: Qua quan sát thí nghiệm, em nhận thấy sáp trên cán của chiếc thìa nào mềm hoặc nóng chảy trước?</b></p><label class="option"><input name="n1videoq1" type="radio" value="Thìa nhựa"/> Thìa nhựa</label><label class="option"><input name="n1videoq1" type="radio" value="Thìa kim loại"/> Thìa kim loại</label><label class="option"><input name="n1videoq1" type="radio" value="Thìa gỗ"/> Thìa gỗ</label><div class="feedback" id="n1videoq1fb"></div><p><b>Câu hỏi 2: Dựa vào video thí nghiệm, em quan sát điều gì để so sánh khả năng dẫn nhiệt?</b></p><label class="option"><input name="n1videoq2" type="radio" value="A"/> A. Mức độ nóng lên của phần cán thìa sau cùng một khoảng thời gian.</label><div class="feedback" id="n1videoq2A"></div><label class="option"><input name="n1videoq2" type="radio" value="B"/> B. Màu sắc của các chiếc thìa.</label><div class="feedback" id="n1videoq2B"></div><label class="option"><input name="n1videoq2" type="radio" value="C"/> C. Khối lượng của các chiếc thìa.</label><div class="feedback" id="n1videoq2C"></div></div><button class="btn continue-btn" onclick="checkN1Video()">Kiểm tra câu trả lời ›</button></section>
+<section class="screen" id="s11"><div class="titlebar"><div><div class="student" id="b11"></div><h2>Nhiệm vụ 1 – Rút ra kiến thức</h2></div><span class="counter">5/5</span></div><div class="success"><h3>Em hãy ghi nhớ!</h3><ul><li>Cán thìa <b>kim loại nóng lên nhanh hơn</b>.</li><li>Cán thìa <b>gỗ và nhựa nóng lên chậm hơn</b>.</li></ul><p><b>Kết luận:</b></p><ul><li>Các kim loại như bạc, đồng, vàng, nhôm, sắt,... dẫn nhiệt tốt.</li><li>Gỗ, nhựa, bông, len, xốp, thủy tinh dẫn nhiệt kém.</li><li>Vật dẫn nhiệt tốt truyền nhiệt nhanh hơn; vật dẫn nhiệt kém truyền nhiệt chậm hơn trong cùng điều kiện.</li></ul></div><label class="option"><input id="knowledgeAck" type="checkbox"/> Em đã đọc và ghi nhớ nội dung kiến thức ở trang này.</label><button class="btn continue-btn" onclick="finishN1Knowledge()">Ghi nhận đã học ›</button></section>
+<section class="screen" id="s12"><div class="titlebar"><div><div class="student" id="b12"></div><h2>Nhiệm vụ 2. Vận dụng kiến thức vào cuộc sống</h2></div><span class="counter">1/3</span></div><div class="panel"><h3>Hoạt động: Đố bạn vì sao?</h3><p> <b>Tình huống 1:</b> Khi quan sát những chiếc nồi trong gia đình, em có thể thấy phần cán thường được làm bằng nhựa hoặc gỗ thay vì kim loại.</p><img alt="Nồi có cán bằng vật liệu cách nhiệt" class="activity-img" src="pot_handle.png"/></div><div class="question"><p><b>Câu hỏi 1. Theo em, vì sao người ta lựa chọn những vật liệu này để làm cán nồi?</b></p><label class="option"><input name="n2q1" type="radio" value="A"/> A. Vì nhựa và gỗ dẫn nhiệt kém hơn kim loại.</label><label class="option"><input name="n2q1" type="radio" value="B"/> B. Vì nhựa và gỗ dẫn nhiệt tốt hơn kim loại.</label><label class="option"><input name="n2q1" type="radio" value="C"/> C. Vì nhựa và gỗ có màu sắc đẹp hơn.</label><div class="feedback" id="n2q1fb"></div></div><button class="btn continue-btn" onclick="checkN2Q1()">Kiểm tra câu trả lời ›</button></section>
+<section class="screen" id="s13"><div class="titlebar"><div><div class="student" id="b13"></div><h2>Nhiệm vụ 2 – Tình huống 2</h2></div><span class="counter">2/3</span></div><div class="panel"><h3>Tình huống 2</h3><img alt="Mặc áo len vào mùa lạnh" class="activity-img" src="tinh_huong_2.jpg"/><p>Vào mùa lạnh, mọi người thường mặc áo len. Theo em vì sao?</p></div><div class="question"><label class="option"><input name="n2t2" type="radio" value="1"/> Vì len dẫn nhiệt tốt, giúp nhiệt truyền từ môi trường vào cơ thể.</label><div class="feedback" id="n2t2_1"></div><label class="option"><input name="n2t2" type="radio" value="2"/> Vì len dẫn nhiệt kém, giúp hạn chế nhiệt từ cơ thể truyền ra môi trường.</label><div class="feedback" id="n2t2_2"></div><label class="option"><input name="n2t2" type="radio" value="3"/> Vì len tạo ra nhiệt để làm cơ thể nóng lên.</label><div class="feedback" id="n2t2_3"></div></div><button class="btn continue-btn" onclick="checkN2T2()">Kiểm tra câu trả lời ›</button></section>
+<section class="screen" id="s14"><div class="titlebar"><div><div class="student" id="b14"></div><h2>Nhiệm vụ 2 – Tình huống 3 và câu hỏi tự luận</h2></div><span class="counter">3/3</span></div><div class="panel"><h3>Tình huống 3</h3><p>Nếu muốn làm một chiếc túi giữ nhiệt để đựng thức ăn, em sẽ lựa chọn vật liệu nào trong các vật liệu sau và giải thích vì sao?</p><p><b>Bông, xốp, vải len, kim loại.</b></p><img alt="Túi giữ nhiệt đựng thức ăn" class="activity-img" src="heat_bag.png"/></div><div class="question"><p><b>1. Em chọn vật liệu nào để làm túi giữ nhiệt?</b></p><label class="option"><input name="n2t3" type="radio" value="Bông, xốp và vải len"/> Bông, xốp và vải len.</label><label class="option"><input name="n2t3" type="radio" value="Kim loại"/> Kim loại.</label><div class="feedback" id="n2t3fb"></div><p><b>2. Câu hỏi tự luận – Hãy viết câu trả lời và giải thích của em vì sao chọn vật liệu đó:</b></p><textarea id="n2reason" placeholder="Câu trả lời tự luận của em: Em chọn... vì..." rows="4"></textarea><div class="feedback" id="n2reasonfb"></div></div><button class="btn continue-btn" onclick="finishN2Combined()">Ghi nhận và hoàn thành Nhiệm vụ 2 ›</button></section>
+<section class="screen" id="s16"><div class="titlebar"><div><div class="student" id="b16"></div><h2>Nhiệm vụ 3 – Khám phá túi/hộp giữ nhiệt</h2></div><span class="counter">1/2</span></div><div class="panel"><p>Hãy bấm từng lớp của túi/hộp để khám phá.</p><div class="layerbox"><div class="layer" onclick="showLayer(this,'Vỏ ngoài (lớp định hình)','Giúp hộp có hình dạng cố định, chắc chắn và bảo vệ các lớp bên trong.','Bìa carton, hộp nhựa tái chế, vải dày.')">📦 Vỏ ngoài</div><div class="layer" onclick="showLayer(this,'Lớp giữ nhiệt chính (lớp cản nhiệt)','Dùng vật liệu dẫn nhiệt kém để làm chậm quá trình nhiệt truyền ra ngoài hoặc từ ngoài vào.','Xốp, bông gòn, vải vụn/len, giấy báo vò.')">🧤 Lớp giữ nhiệt</div><div class="layer" onclick="showLayer(this,'Lớp lót bên trong','Giấy bạc là lớp lót ở phía trong. Bề mặt sáng bóng có thể phản xạ một phần nhiệt và hỗ trợ hạn chế trao đổi nhiệt.','Giấy bạc (màng nhôm bọc thực phẩm).')">✨ Lớp lót bên trong</div></div><div class="explain" id="layerDetail">Hãy chọn cả 3 lớp.</div></div><button class="btn continue-btn" disabled="" id="layerNext" onclick="completeTo(17)">Đã khám phá đủ 3 lớp ›</button></section>
+<section class="screen" id="s17"><div class="titlebar"><div><div class="student" id="b17"></div><h2>Nhiệm vụ 3 – Thử tài kết hợp vật liệu</h2></div><span class="counter">2/2</span></div><div class="question"><p><b>Cách kết hợp nào dưới đây giúp giữ ấm tốt hơn?</b></p><label class="option"><input name="t3q" type="radio" value="A"/> A. Chỉ có vỏ bìa carton.</label><label class="option"><input name="t3q" type="radio" value="B"/> B. Chỉ quấn nhiều lớp giấy bạc.</label><label class="option"><input name="t3q" type="radio" value="C"/> C. Có vỏ ngoài, lớp xốp hoặc bông ở giữa và giấy bạc lót bên trong.</label><div class="feedback" id="t3fb"></div></div><div class="success" id="t3conclusion" style="display:none;margin-top:12px"><p>Một chiếc túi/hộp giữ nhiệt tốt cần có: khoang chứa vừa vặn, nắp đóng mở, lớp cản nhiệt dày dặn và bộ khung chắc chắn.</p><p>Hiệu quả giữ ấm sẽ phụ thuộc hoàn toàn vào cách em chọn vật liệu nào, sắp xếp bao nhiêu lớp và bọc kín ra sao.</p><p>🚀 Em đã sẵn sàng lên ý tưởng thiết kế chiếc hộp giữ nhiệt của riêng mình chưa? Bấm <b>"Tiếp tục"</b> để bắt đầu vẽ bản thiết kế nhé!</p></div><button class="btn continue-btn" id="t3next" onclick="quiz('t3q','C','t3fb',18)">Kiểm tra đáp án ›</button></section>
+<section class="screen" id="s18"><div class="titlebar"><div><div class="student" id="b18"></div><h2>💡 Ý tưởng – Lựa chọn và hoàn thiện giải pháp</h2></div><span class="counter">1/1</span></div><div class="panel"><h3>Thử thách STEM</h3><p>Đề xuất một <b>túi/hộp giữ nhiệt mini</b> bao quanh chai mẫu, giúp nước trong chai nguội chậm hơn.</p><ul><li>Đựng vừa chai mẫu.</li><li>Có lớp vật liệu dẫn nhiệt kém.</li><li>Có giấy bạc làm lớp lót.</li><li>Có thể đóng – mở và lấy chai ra dễ dàng.</li><li>Tương đối chắc chắn, an toàn, không có cạnh sắc.</li></ul></div><div class="idea-card idea"><h3>1. Chọn vật liệu</h3><label>Vỏ ngoài</label><div class="choices"><label class="option"><input name="outer" type="radio" value="Bìa carton"/> Bìa carton</label><label class="option"><input name="outer" type="radio" value="Vải dày"/> Vải dày</label><label class="option"><input name="outer" type="radio" value="Hộp nhựa tái sử dụng"/> Hộp nhựa tái sử dụng</label><label class="option"><input name="outer" type="radio" value="Vật liệu khác"/> Vật liệu khác</label></div><label>Lớp giữ nhiệt chính</label><div class="choices"><label class="option"><input name="insul" type="radio" value="Xốp hơi"/> Xốp hơi</label><label class="option"><input name="insul" type="radio" value="Bông"/> Bông</label><label class="option"><input name="insul" type="radio" value="Vải vụn hoặc len"/> Vải vụn hoặc len</label><label class="option"><input name="insul" type="radio" value="Giấy báo vò"/> Giấy báo vò</label></div><p><b>Lớp lót bên trong:</b> Giấy bạc</p><label>Cách đóng – mở</label><div class="choices"><label class="option"><input name="close" type="radio" value="Băng dính"/> Băng dính</label><label class="option"><input name="close" type="radio" value="Dây thun"/> Dây thun</label><label class="option"><input name="close" type="radio" value="Dây buộc"/> Dây buộc</label><label class="option"><input name="close" type="radio" value="Miếng dán"/> Miếng dán</label></div></div><div class="idea-card idea"><h3>2. Hoàn thiện ý tưởng</h3><label>Sản phẩm</label><input readonly="" value="Túi/Hộp giữ nhiệt mini"/><label>Em chọn cách làm này vì:</label><textarea id="reason" placeholder="Viết 1–2 câu giải thích..." rows="4"></textarea><div class="warning">Gợi ý: Em có thể giải thích rằng lớp giữ nhiệt dùng vật liệu dẫn nhiệt kém để làm chậm nhiệt truyền ra ngoài.</div></div><button class="btn continue-btn" onclick="finishIdea()">Ghi nhận ý tưởng ›</button></section>
+<section class="screen" id="s21"><div class="titlebar"><div><div class="student" id="b21"></div><h2>🎉 Hoàn thành</h2></div><span class="counter">XONG</span></div><div class="success"><h3>Em đã hoàn thành bài học trước giờ lên lớp!</h3><p>Trên lớp, các thành viên sẽ chia sẻ ý tưởng, lựa chọn hoặc kết hợp thành bản thiết kế chung, sau đó chế tạo, thử nghiệm và cải tiến sản phẩm.</p></div><div class="summary"><p><b>Học sinh:</b> <span id="finalName"></span></p><p><b>Lớp:</b> <span id="finalClass"></span></p><p><b>Vật liệu vỏ ngoài:</b> <span id="finalOuter"></span></p><p><b>Lớp giữ nhiệt:</b> <span id="finalInsul"></span></p><p><b>Lớp lót:</b> Giấy bạc</p><p><b>Cách đóng – mở:</b> <span id="finalClose"></span></p><p><b>Lí do:</b> <span id="finalReason"></span></p></div><div class="nav"><button class="btn secondary" onclick="downloadResult()">⬇️ Xuất kết quả</button><button class="btn" onclick="shareResult()">📤 Chia sẻ cho giáo viên</button></div><button class="btn secondary" onclick="go(1)">Về trang chủ</button></section>
+</main><script>
+const state={name:'',studentClass:'',completed:new Set(),answers:{},idea:{},layers:{}};let current=1,t1Timer=null,t2Timer=null;const screens=25;
+function $(id){return document.getElementById(id)}
+function setBadges(){for(let i=2;i<=21;i++)if($('b'+i))$('b'+i).textContent=state.name?'👤 '+state.name+(state.studentClass?' · Lớp '+state.studentClass:''):'';if($('finalName'))$('finalName').textContent=state.name||'Học sinh';if($('finalClass'))$('finalClass').textContent=state.studentClass||'';updateLessonMenu()}
+function stageFor(n){if(n===1)return 1;if(n===22||n===23)return 2;if(n===24)return 3;if(n===25)return 4;if(n>=2&&n<=21)return 2;return 1}
+function updateStageNav(){const stage=stageFor(current);const ids=[['stageHome',1],['stageLearning',2],['stageReview',3],['stageExpand',4]];ids.forEach(([id,num],idx)=>{const b=$(id);if(!b)return;b.classList.toggle('active',idx+1===stage);b.classList.toggle('done',false);b.disabled=false;});updateLessonMenu()}
+function stageGo(n){if(n===1){navigate(1);return}if(n===22){navigate(22);return}if(n===24){navigate(24);return}if(n===25){navigate(25);return}}
+function openLessonMenu(){navigate(23)}
+function allPagesComplete(pages){return pages.every(p=>isPageComplete(p));}
+function stageIsComplete(n){
+  if(n===2)return allPagesComplete([2,3]);
+  if(n===6)return allPagesComplete([6,7,8,9,10,11,12,13,14,16,17]);
+  if(n===18)return allPagesComplete([18]);
+  return false;
+}
+function updateLessonMenu(){const c=$('lessonChallenge'),e=$('lessonExplore'),i=$('lessonIdea');if(!c)return;const challengeDone=stageIsComplete(2),exploreDone=stageIsComplete(6);c.disabled=false;e.disabled=!challengeDone;i.disabled=!exploreDone;$('challengeStatus').textContent=challengeDone?'Có thể xem lại phần này':'Bắt đầu bài học';$('exploreStatus').textContent=exploreDone?'Có thể xem lại phần này':challengeDone?'Đã mở – tiếp tục bước 2':'Mở sau khi hoàn thành Thử thách';$('ideaStatus').textContent=exploreDone?'Đã mở – tiếp tục bước 3':'Mở sau khi hoàn thành Khám phá'}
+function openLessonStage(n){
+  const unlocked=n===2?true:n===6?stageIsComplete(2):n===18?stageIsComplete(6):false;
+  if(!unlocked){toast('Em cần hoàn thành tất cả các trang của phần trước theo đúng thứ tự nhé.');return}
+  navigate(n);
+}
+function navigate(n){
+  if(n<1||n>screens)return;
+  const menuPage=[1,22,23,24,25].includes(n);
+  const enteringStage=current===23 && [2,6,18].includes(n);
+  if(!menuPage && !enteringStage){
+    if(n<current){
+      // Cho phép quay lại trang trước đó.
+    }else if(n>current){
+      const expected=nextTargets[current];
+      if(expected!==n){toast('Em cần đi theo đúng thứ tự từng trang, không thể bỏ qua nội dung.');return}
+      if(!isPageComplete(current)){state.completed.delete(current);saveProgress();disableNext(current);toast('Em hãy hoàn thành hoạt động của trang hiện tại trước khi sang trang tiếp theo nhé.');return}
+      state.completed.add(current);saveProgress();
+    }
+  }
+  if(enteringStage){
+    const unlocked=n===2 || (n===6 && stageIsComplete(2)) || (n===18 && stageIsComplete(6));
+    if(!unlocked){toast('Em cần hoàn thành tất cả các trang của phần học trước nhé.');return}
+  }
+  const sec=$('s'+n);if(!sec)return;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  sec.classList.add('active');current=n;
+  if(n===21&&stageIsComplete(18)){state.completed.add(21);saveProgress();renderFinalSummary()}
+  setBadges();updateStageNav();addBackButton(n);scrollTo({top:0,behavior:'smooth'});
+  if(n===2)initVideo();if(n===6)initVideo2();if(n===10)initN1Video();
+  if(n===17&&isPageComplete(17))$('t3conclusion').style.display='block';
+  syncPageControls(n);
+}
+function show(n){if(n===1||n>=22){navigate(n);return}if(n<current){navigate(n);return}if(nextTargets[current]===n&&isPageComplete(current)){navigate(n);return}toast('Em cần hoàn thành trang hiện tại trước khi sang trang tiếp theo nhé.')}
+function getActivePage(){
+  const active=document.querySelector('.screen.active');
+  const m=active?.id?.match(/^s(\d+)$/);
+  return m?Number(m[1]):current;
+}
+const nextTargets={2:3,3:6,6:7,7:8,8:9,9:10,10:11,11:12,12:13,13:14,14:16,16:17,17:18,18:21};
+function isPageComplete(page){
+  const a=state.answers, i=state.idea;
+  switch(Number(page)){
+    case 2:return a.challengeVideoWatched===true;
+    case 3:return a.challenge1==='Sữa ấm đã nguội đi sau một thời gian' && !!String(a.challenge2||'').trim() && a.challenge3==='Một chiếc túi/hộp giữ nhiệt mini';
+    case 6:return a.exploreVideoWatched===true;
+    case 7:return !!a.n1pred;
+    case 8:return a.n1q1==='B';
+    case 9:return a.n1q2==='A';
+    case 10:return a.n1videoWatched===true && a.n1videoq1==='Thìa kim loại' && a.n1videoq2==='A';
+    case 11:return a.knowledgeAck===true;
+    case 12:return a.n2q1==='A';
+    case 13:return a.n2t2==='2';
+    case 14:return a.n2t3==='Bông, xốp và vải len' && !!String(a.n2reason||'').trim();
+    case 16:return ['Vỏ ngoài (lớp định hình)','Lớp giữ nhiệt chính (lớp cản nhiệt)','Lớp lót bên trong'].every(k=>!!state.layers[k]);
+    case 17:return a.t3q==='C';
+    case 18:return !!i.outer && !!i.insul && !!i.close && !!String(i.reason||'').trim();
+    default:return false;
+  }
+}
+function disableNext(page){const b=$('s'+page)?.querySelector('.next-step');if(b){b.disabled=true;b.classList.remove('ready')}}
+function syncPageControls(page){const sec=$('s'+page);if(!sec)return;const done=isPageComplete(page);if(done){state.completed.add(Number(page));const action=actionButton(Number(page));if(action)action.disabled=true;sec.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=true);enableNext(Number(page));}else{state.completed.delete(Number(page));disableNext(Number(page));}}
+function completeTo(n){
+  const from=getActivePage();current=from;
+  if(!document.getElementById('s'+n)){toast('Không tìm thấy trang tiếp theo.');return}
+  if(nextTargets[from]!==n){toast('Em cần đi theo đúng thứ tự từng trang, không thể bỏ qua nội dung.');return}
+  if(!isPageComplete(from)){state.completed.delete(from);saveProgress();disableNext(from);toast('Em chưa hoàn thành hoạt động bắt buộc của trang này. Hãy thực hiện xong rồi mới tiếp tục nhé.');return}
+  state.completed.add(from);saveProgress();navigate(n);
+}
+function actionButton(page){
+  const sec=$('s'+page);
+  if(!sec)return null;
+  return sec.querySelector('.continue-btn') || sec.querySelector('.action-row > .btn:not(.next-step):not(.back-btn)') || null;
+}
+function setActionText(page,text){const b=actionButton(page);if(b)b.textContent=text;}
+function lockAction(page){const b=actionButton(page);if(b)b.disabled=true;}
+
+function prepareNextButtons(){
+  Object.entries(nextTargets).forEach(([page,target])=>{
+    const sec=$('s'+page);if(!sec||sec.querySelector('.next-step'))return;
+    const buttons=[...sec.querySelectorAll('button.btn:not(.back-btn)')];if(!buttons.length)return;
+    const action=buttons[buttons.length-1];if(!action.dataset.originalText)action.dataset.originalText=action.textContent;const row=document.createElement('div');row.className='action-row';action.parentNode.insertBefore(row,action);row.appendChild(action);
+    const next=document.createElement('button');next.type='button';next.className='btn next-step';next.textContent='Tiếp tục ›';next.dataset.target=target;next.disabled=true;next.onclick=()=>completeTo(target);row.appendChild(next);
+  });
+  Object.keys(nextTargets).forEach(p=>syncPageControls(Number(p)));
+}
+function enableNext(page,label){if(!isPageComplete(page))return;const b=$('s'+page)?.querySelector('.next-step');if(!b)return;b.disabled=false;b.classList.add('ready');if(label)b.textContent=label;}
+function resetLessonUI(){
+  document.querySelectorAll('.screen input,.screen textarea,.screen select').forEach(el=>{el.disabled=false;if(el.type==='radio'||el.type==='checkbox')el.checked=false;else if(!el.readOnly)el.value='';});
+  document.querySelectorAll('.feedback').forEach(el=>el.innerHTML='');
+  if($('challengeConclusion'))$('challengeConclusion').style.display='none';if($('t3conclusion'))$('t3conclusion').style.display='none';
+  if($('layerDetail'))$('layerDetail').textContent='Hãy chọn cả 3 lớp.';
+  document.querySelectorAll('.layer').forEach(el=>el.classList.remove('active'));
+  Object.keys(nextTargets).forEach(p=>{const sec=$('s'+p);if(!sec)return;const next=sec.querySelector('.next-step');if(next){next.disabled=true;next.classList.remove('ready');next.textContent='Tiếp tục ›'}const action=actionButton(Number(p));if(action){action.disabled=false;if(action.dataset.originalText)action.textContent=action.dataset.originalText;}});
+  ['videoNext','video2next','layerNext'].forEach(id=>{const b=$(id);if(b)b.disabled=true;});
+}
+function start(){const n=$('studentName').value.trim(),cl=$('studentClass').value.trim();if(!n){toast('Em hãy nhập tên học sinh.');return}if(!cl){toast('Em hãy nhập lớp của mình.');return}state.name=n;state.studentClass=cl;state.completed=new Set([1]);state.answers={};state.idea={};state.layers={};seenLayers=new Set();resetLessonUI();saveProgress();setBadges();navigate(22)}
+function initVideo(){const v=$('video1'),b=$('videoNext');if(!v||!b)return;v.pause();try{v.currentTime=0}catch(e){}if(!v.dataset.ready){v.dataset.ready='1';v.addEventListener('ended',()=>{state.answers.challengeVideoWatched=true;state.completed.add(2);saveProgress();b.disabled=true;b.textContent='✓ Đã xem hết video';enableNext(2);toast('Video đã kết thúc. Em có thể bấm Tiếp tục.')});v.addEventListener('error',()=>{b.disabled=true;b.textContent='Không tải được video';toast('Video chưa tải được. Kiểm tra file video1.mp4 nằm cùng cấp với index.html trong GitHub.')});}v.load();if(state.completed.has(2)){b.disabled=true;b.textContent='✓ Đã xem hết video';enableNext(2)}else{b.disabled=true;b.textContent='Xem hết video để tiếp tục'}}
+function initVideo2(){const v=$('video2'),b=$('video2next');if(!v||!b)return;v.pause();try{v.currentTime=0}catch(e){}if(!v.dataset.ready){v.dataset.ready='1';v.addEventListener('ended',()=>{state.answers.exploreVideoWatched=true;state.completed.add(6);saveProgress();b.disabled=true;b.textContent='✓ Đã xem hết video';enableNext(6);$('video2fb').innerHTML='<span class="ok">✓ Đã xem xong video 2.</span> Em có thể bấm Tiếp tục.'});v.addEventListener('error',()=>{b.disabled=true;b.textContent='Không tải được video';$('video2fb').innerHTML='<span class="bad">✗ Không tải được video 2.</span> Kiểm tra file video2.mp4 nằm cùng cấp với index.html trong GitHub.'});}v.load();if(state.completed.has(6)){b.disabled=true;b.textContent='✓ Đã xem hết video';enableNext(6)}else{b.disabled=true;b.textContent='Xem video để mở Nhiệm vụ 1'}}
+
+function recordChallengeAll(){const r1=document.querySelector('input[name=ch1]:checked'),r3=document.querySelector('input[name=ch3]:checked'),v2=$('ch2').value.trim();if(!r1||!v2||!r3){toast('Em hãy trả lời đủ 3 câu hỏi trước nhé.');return}if(r1.value!=='Sữa ấm đã nguội đi sau một thời gian'||r3.value!=='Một chiếc túi/hộp giữ nhiệt mini'){toast('Có câu trả lời chưa chính xác. Em hãy kiểm tra lại rồi ghi nhận nhé.');return}state.answers.challenge1=r1.value;state.answers.challenge2=v2;state.answers.challenge3=r3.value;state.completed.add(3);saveProgress();document.querySelectorAll('#s3 input').forEach(i=>i.disabled=true);$('challengeConclusion').style.display='block';$('challengeBtn').textContent='✓ Đã ghi nhận';$('challengeBtn').disabled=true;enableNext(3)}
+function saveN1Pred(){const r=document.querySelector('input[name=n1pred]:checked');if(!r){toast('Em hãy chọn một dự đoán.');return}state.answers.n1pred=r.value;$('n1predfb').innerHTML='<span class="ok">✓ Đã ghi nhận dự đoán.</span> <span>Hãy tiếp tục khám phá để kiểm chứng dự đoán của em nhé!</span>';document.querySelectorAll('input[name=n1pred]').forEach(i=>i.disabled=true);state.completed.add(7);saveProgress();setActionText(7,'✓ Đã ghi nhận dự đoán');lockAction(7);enableNext(7)}
+function checkN1Q1(){const r=document.querySelector('input[name=n1q1]:checked');if(!r){toast('Em hãy chọn một phương án.');return}state.answers.n1q1=r.value;const f={A:'<span class="bad">Chưa đúng!</span> Em cần đặt các thìa vào cùng một nguồn nước ấm để kết quả công bằng nhé!',B:'<span class="ok">Chính xác!</span> Đặt cả ba thìa vào cùng một cốc nước ấm để so sánh.',C:'<span class="bad">Thử lại nhé!</span> Cần nhiều hơn một chiếc thìa mới so sánh được khả năng dẫn nhiệt.'};['A','B','C'].forEach(x=>$('n1q1'+x).innerHTML=x===r.value?f[x]:'');if(r.value==='B'){document.querySelectorAll('input[name=n1q1]').forEach(i=>i.disabled=true);state.completed.add(8);saveProgress();setActionText(8,'✓ Đã kiểm tra – đáp án đúng');lockAction(8);enableNext(8)}}
+function checkN1Q2(){const r=document.querySelector('input[name=n1q2]:checked');if(!r){toast('Em hãy chọn một phương án.');return}state.answers.n1q2=r.value;const f={A:'<span class="ok">Rất tốt!</span> Giữ các điều kiện giống nhau giúp kết quả so sánh chính xác hơn.',B:'<span class="bad">Chưa đúng!</span> Các thìa cần có kích thước gần giống nhau và thời gian quan sát bằng nhau nhé!',C:'<span class="bad">Thử lại nhé!</span> Nhiệt độ nước cần giống nhau để kết quả so sánh công bằng.'};['A','B','C'].forEach(x=>$('n1q2'+x).innerHTML=x===r.value?f[x]:'');if(r.value==='A'){document.querySelectorAll('input[name=n1q2]').forEach(i=>i.disabled=true);state.completed.add(9);saveProgress();setActionText(9,'✓ Đã kiểm tra – đáp án đúng');lockAction(9);enableNext(9)}}
+function initN1Video(){const v=$('n1video');if(!v)return;v.pause();try{v.currentTime=0}catch(e){}if(!v.dataset.ready){v.dataset.ready='1';v.addEventListener('ended',()=>{state.answers.n1videoWatched=true;saveProgress();toast('Video đã kết thúc. Em hãy trả lời hai câu hỏi bên dưới nhé.')});v.addEventListener('error',()=>toast('Không tải được video thí nghiệm.'));}v.load()}
+function checkN1Video(){if(!$('n1video')?.ended){toast('Em hãy xem hết video thí nghiệm trước khi trả lời nhé.');return}const r1=document.querySelector('input[name=n1videoq1]:checked'),r2=document.querySelector('input[name=n1videoq2]:checked');if(!r1||!r2){toast('Hãy trả lời đủ 2 câu hỏi.');return}state.answers.n1videoq1=r1.value;state.answers.n1videoq2=r2.value;const ok1=r1.value==='Thìa kim loại',ok2=r2.value==='A';$('n1videoq1fb').innerHTML=ok1?'<span class="ok">✓ Chính xác!</span>':'<span class="bad">Chưa đúng!</span> Hãy chú ý cán thìa nào nóng lên nhanh hơn.';['A','B','C'].forEach(x=>$('n1videoq2'+x).innerHTML=x===r2.value?(x==='A'?'<span class="ok">Chính xác!</span> Quan sát lớp sáp trên đầu thìa để biết thìa nào dẫn nhiệt tốt hơn.':'<span class="bad">Chưa đúng!</span> Hãy chú ý đến sự thay đổi của lớp sáp trên đầu thìa.'):'');if(ok1&&ok2){document.querySelectorAll('input[name=n1videoq1],input[name=n1videoq2]').forEach(i=>i.disabled=true);state.completed.add(10);saveProgress();setActionText(10,'✓ Đã kiểm tra – đáp án đúng');lockAction(10);enableNext(10)}}
+function finishN1Knowledge(){if(!$('knowledgeAck')?.checked){toast('Em hãy đọc nội dung và tích xác nhận đã ghi nhớ nhé.');return}state.answers.knowledgeAck=true;state.completed.add(11);saveProgress();setActionText(11,'✓ Đã ghi nhận');lockAction(11);enableNext(11)}
+function checkN2T2(){const r=document.querySelector('input[name=n2t2]:checked');if(!r){toast('Em hãy chọn một đáp án.');return}state.answers.n2t2=r.value;const msgs={1:'<span class="bad">Thử suy nghĩ lại nhé!</span> Len dẫn nhiệt kém nên giúp hạn chế nhiệt từ cơ thể truyền ra môi trường lạnh, góp phần giữ ấm cho cơ thể.',2:'<span class="ok">Chính xác!</span> Len là vật liệu dẫn nhiệt kém, giúp hạn chế nhiệt từ cơ thể truyền ra môi trường bên ngoài, nhờ đó cơ thể giữ ấm tốt hơn.',3:'<span class="bad">Cùng tìm hiểu nhé!</span> Len dẫn nhiệt kém nên giúp hạn chế nhiệt từ cơ thể truyền ra môi trường lạnh, góp phần giữ ấm cho cơ thể.'};$('n2t2_'+r.value).innerHTML=msgs[r.value];if(r.value==='2'){document.querySelectorAll('input[name=n2t2]').forEach(i=>i.disabled=true);state.completed.add(13);saveProgress();setActionText(13,'✓ Đã kiểm tra – đáp án đúng');lockAction(13);enableNext(13)}}
+function checkN2Q1(){const r=document.querySelector('input[name=n2q1]:checked');if(!r){toast('Em hãy chọn một phương án.');return}state.answers.n2q1=r.value;const fb=$('n2q1fb');if(r.value==='A'){fb.innerHTML='<span class="ok">✓ Chính xác!</span> Nhựa và gỗ dẫn nhiệt kém hơn kim loại nên giúp hạn chế nhiệt truyền đến tay.';document.querySelectorAll('input[name=n2q1]').forEach(i=>i.disabled=true);state.completed.add(12);saveProgress();setActionText(12,'✓ Đã kiểm tra – đáp án đúng');lockAction(12);enableNext(12)}else{fb.innerHTML='<span class="bad">Chưa đúng.</span> Hãy nhớ: vật dẫn nhiệt kém truyền nhiệt chậm hơn.'}}
+function checkN2T3(){toast('Trang này cần chọn vật liệu đúng và viết phần giải thích trước khi hoàn thành.')}
+function finishN2Combined(){const r=document.querySelector('input[name=n2t3]:checked');if(!r){toast('Em hãy chọn vật liệu phù hợp.');return}if(r.value!=='Bông, xốp và vải len'){ $('n2t3fb').innerHTML='<span class="bad">Chưa phù hợp.</span> Kim loại dẫn nhiệt tốt nên không phải lựa chọn chính để giữ nhiệt.';return}$('n2t3fb').innerHTML='<span class="ok">✓ Chính xác!</span> Đây là các vật liệu dẫn nhiệt kém, giúp làm chậm quá trình truyền nhiệt.';const v=$('n2reason').value.trim();if(!v){toast('Em hãy giải thích ngắn gọn 1–2 câu nhé.');return}state.answers.n2t3=r.value;state.answers.n2reason=v;state.completed.add(14);saveProgress();document.querySelectorAll('input[name=n2t3]').forEach(i=>i.disabled=true);$('n2reason').disabled=true;setActionText(14,'✓ Đã ghi nhận câu trả lời');lockAction(14);enableNext(14)}
+function recordChallenge(k,next){toast('Hãy hoàn thành đầy đủ cả 3 câu hỏi của trang Thử thách rồi ghi nhận cùng lúc nhé.')}
+function savePred(name,next,fb){toast('Hãy dùng nút ghi nhận dự đoán của đúng trang hiện tại nhé.')}
+function quiz(name,ans,fb,next){
+  const r=document.querySelector('input[name='+name+']:checked');
+  if(!r){toast('Hãy chọn một đáp án.');return}
+  const ok=r.value===ans;
+  state.answers[name]=r.value;
+  if(ok){
+    $(fb).innerHTML='<span class="ok">✓ Chính xác!</span><div class="explain">'+explain(name,true)+'</div>';
+    document.querySelectorAll('input[name='+name+']').forEach(i=>i.disabled=true);
+    state.completed.add(current); saveProgress();
+    if(name==='t3q')$('t3conclusion').style.display='block';
+    setActionText(current,'✓ Đã kiểm tra – đáp án đúng');lockAction(current);
+    enableNext(current,'Tiếp tục ›');
+  }else{
+    $(fb).innerHTML='<span class="bad">✗ Chưa chính xác.</span> Hãy suy nghĩ và thử lại nhé.<div class="explain">'+explain(name,false)+'</div>';
+  }
+}
+function explain(name,ok){if(name==='t3q')return 'Vỏ ngoài giúp định hình; xốp hoặc bông làm chậm truyền nhiệt; giấy bạc hỗ trợ ở lớp lót.';return ''}
+function t1CompareChanged(){}
+function t1Set(){}
+function t1Start(){}
+function t1Pause(){}
+function t1Reset(){}
+function t2Run(){}
+const mats=[];let picked=null;
+function renderMaterials(){}
+function placeMaterial(){}
+function returnMaterial(){}
+function checkClass(){}
+let seenLayers=new Set();function showLayer(el,title,role,materials){seenLayers.add(title);state.layers[title]={vai_tro:role,vat_lieu_goi_y:materials};saveProgress();document.querySelectorAll('.layer').forEach(x=>x.classList.remove('active'));el.classList.add('active');$('layerDetail').innerHTML='<b>'+title+'</b><br>'+role+'<br><b>Vật liệu gợi ý:</b> '+materials+(title.includes('Lớp lót')?'<br><span class="warning">💡 Giấy bạc làm lớp lót bên trong, giúp phản xạ một phần nhiệt và hỗ trợ hạn chế trao đổi nhiệt.</span>':'');if(seenLayers.size===3){state.completed.add(16);saveProgress();$('layerNext').textContent='✓ Đã khám phá đủ 3 lớp';enableNext(16)}}
+function renderFinalSummary(){if($('finalOuter'))$('finalOuter').textContent=state.idea.outer||'';if($('finalInsul'))$('finalInsul').textContent=state.idea.insul||'';if($('finalClose'))$('finalClose').textContent=state.idea.close||'';if($('finalReason'))$('finalReason').textContent=state.idea.reason||'';}
+function finishIdea(){const o=document.querySelector('input[name=outer]:checked'),i=document.querySelector('input[name=insul]:checked'),c=document.querySelector('input[name=close]:checked'),r=$('reason').value.trim();if(!o||!i||!c){toast('Em hãy chọn đủ vỏ ngoài, lớp giữ nhiệt và cách đóng – mở.');return}if(!r){toast('Em hãy viết 1–2 câu giải thích cho ý tưởng.');return}state.idea.outer=o.value;state.idea.insul=i.value;state.idea.close=c.value;state.idea.reason=r;document.querySelectorAll('input[name=outer],input[name=insul],input[name=close]').forEach(x=>x.disabled=true);$('reason').disabled=true;state.completed.add(18);saveProgress();renderFinalSummary();setActionText(18,'✓ Đã ghi nhận ý tưởng');lockAction(18);enableNext(18);}
+function result(){return JSON.stringify({hoc_sinh:state.name,lop:state.studentClass,tra_loi_thu_thach:state.answers,vat_lieu:state.idea,thu_tu_lop:state.layers},null,2)}
+function downloadResult(){const blob=new Blob([result()],{type:'application/json;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ket_qua_STEM_'+(state.name||'hoc_sinh')+'.json';a.click();URL.revokeObjectURL(a.href)}
+async function shareResult(){const text='Kết quả STEM – Vật dẫn nhiệt tốt, vật dẫn nhiệt kém\nHọc sinh: '+state.name+'\nLớp: '+state.studentClass+'\nVỏ ngoài: '+state.idea.outer+'\nLớp giữ nhiệt: '+state.idea.insul+'\nLớp lót: Giấy bạc\nCách đóng – mở: '+state.idea.close+'\nLí do: '+state.idea.reason;if(navigator.share){try{await navigator.share({title:'Kết quả STEM',text})}catch(e){}}else{downloadResult();toast('Thiết bị chưa hỗ trợ chia sẻ trực tiếp; kết quả đã được xuất thành tệp.')}}
+function addBackButton(n){const sec=$('s'+n);if(!sec||n===1)return;let b=sec.querySelector('.back-btn');if(b)return;const map={22:1,23:22,24:1,25:1,2:23,3:2,6:3,7:6,8:7,9:8,10:9,11:10,12:11,13:12,14:13,16:14,17:16,18:17,21:18};const prev=map[n];if(!prev)return;b=document.createElement('button');b.className='btn secondary back-btn';b.textContent='← Quay lại';b.onclick=()=>show(prev);sec.insertBefore(b,sec.firstChild)}
+function go(n){if(n===1){show(1);return}if(state.completed.has(n))show(n);else toast('Em hãy hoàn thành các trang trước đó nhé.')}
+function toast(t){let x=document.getElementById('toast');if(!x){x=document.createElement('div');x.id='toast';x.style='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17324d;color:white;padding:12px 16px;border-radius:12px;z-index:99;max-width:90%;text-align:center';document.body.appendChild(x)}x.textContent=t;x.style.display='block';clearTimeout(window.toastT);window.toastT=setTimeout(()=>x.style.display='none',2300)}
+function saveProgress(){try{localStorage.setItem('stemProgressV10',JSON.stringify({name:state.name,studentClass:state.studentClass,completed:[...state.completed],answers:state.answers,idea:state.idea,layers:state.layers}))}catch(e){}}
+function loadProgress(){
+  try{
+    const saved=localStorage.getItem('stemProgressV10');const x=saved?JSON.parse(saved):null;
+    if(x){state.name=x.name||'';state.studentClass=x.studentClass||'';state.completed=new Set(Array.isArray(x.completed)?x.completed:[]);Object.assign(state.answers,x.answers||{});Object.assign(state.idea,x.idea||{});Object.assign(state.layers,x.layers||{});
+      const chain=[2,3,6,7,8,9,10,11,12,13,14,16,17,18];
+      let previous=true;for(const page of chain){const done=previous&&isPageComplete(page);if(done)state.completed.add(page);else{state.completed.delete(page);previous=false}}
+      seenLayers=new Set(Object.keys(state.layers));
+      if($('studentName'))$('studentName').value=state.name;if($('studentClass'))$('studentClass').value=state.studentClass;
+      document.querySelectorAll('input[type=radio]').forEach(el=>{const v=state.answers[el.name];if(v!==undefined&&String(v)===el.value)el.checked=true;});
+      if($('ch2'))$('ch2').value=state.answers.challenge2||'';if($('n2reason'))$('n2reason').value=state.answers.n2reason||'';if($('reason'))$('reason').value=state.idea.reason||'';
+      if($('knowledgeAck'))$('knowledgeAck').checked=state.answers.knowledgeAck===true;
+      for(const [name,value] of [['outer',state.idea.outer],['insul',state.idea.insul],['close',state.idea.close]])if(value!==undefined){const el=[...document.querySelectorAll('input[name='+name+']')].find(x=>x.value===value);if(el)el.checked=true;}
+      document.querySelectorAll('.layer').forEach(el=>{const label=el.textContent.includes('Vỏ ngoài')?'Vỏ ngoài (lớp định hình)':el.textContent.includes('Lớp giữ nhiệt')?'Lớp giữ nhiệt chính (lớp cản nhiệt)':'Lớp lót bên trong';if(state.layers[label])el.classList.add('active');});
+      setBadges();saveProgress();
+    }
+  }catch(e){state.name='';state.studentClass='';state.completed=new Set();state.answers={};state.idea={};state.layers={};seenLayers=new Set();}
+}
+$('studentName')?.addEventListener('keydown',e=>{if(e.key==='Enter')start()});$('studentClass')?.addEventListener('keydown',e=>{if(e.key==='Enter')start()});loadProgress();setBadges();updateStageNav();prepareNextButtons();
+
+// --- Cập nhật phản hồi đúng/sai gọn cho Câu 1 ở s10 ---
+function checkN1Video(){
+  if(!$('n1video')?.ended){toast('Em hãy xem hết video thí nghiệm trước khi trả lời nhé.');return}
+  const r1=document.querySelector('input[name=n1videoq1]:checked'),r2=document.querySelector('input[name=n1videoq2]:checked');
+  if(!r1||!r2){toast('Hãy trả lời đủ 2 câu hỏi.');return}
+  state.answers.n1videoq1=r1.value;state.answers.n1videoq2=r2.value;
+  const ok1=r1.value==='Thìa kim loại',ok2=r2.value==='A';
+  $('n1videoq1fb').innerHTML=ok1?'<span class="ok">Đúng</span>':'<span class="bad">Sai</span>';
+  ['A','B','C'].forEach(x=>$('n1videoq2'+x).innerHTML=x===r2.value?(x==='A'?'<span class="ok">Chính xác!</span> Quan sát lớp sáp trên đầu thìa để biết thìa nào dẫn nhiệt tốt hơn.':'<span class="bad">Chưa đúng!</span> Hãy chú ý đến sự thay đổi của lớp sáp trên đầu thìa.'):'');
+  if(ok1&&ok2){
+    document.querySelectorAll('input[name=n1videoq1],input[name=n1videoq2]').forEach(i=>i.disabled=true);
+    state.completed.add(10);saveProgress();setActionText(10,'✓ Đã kiểm tra – đáp án đúng');lockAction(10);enableNext(10);
+  }
+}
+
+// --- Dữ liệu Ôn tập 1 & Ôn tập 2 (20 câu hỏi theo tài liệu KLTN) ---
+const REVIEW_DATA = {
+  1: [
+    {
+      id:'r1_1', level:'Nhận biết · Chọn 2 đáp án đúng', type:'multi',
+      q:'Câu 1: Nhiệt có thể truyền theo những cách nào dưới đây? Em hãy chọn 2 đáp án đúng.',
+      opts:['A. Từ vật này sang vật khác.','B. Từ phần này sang phần khác của một vật.','C. Từ vật lạnh sang vật nóng.','D. Chỉ truyền qua không khí.'],
+      correct:['A. Từ vật này sang vật khác.','B. Từ phần này sang phần khác của một vật.'],
+      feedback:function(sel){
+        const hasA=sel.some(x=>x.startsWith('A.')), hasB=sel.some(x=>x.startsWith('B.'));
+        const bad=sel.some(x=>x.startsWith('C.')||x.startsWith('D.'));
+        if(!sel.length) return {ok:false, msg:'Em hãy chọn 2 đáp án nhé!'};
+        if(hasA&&hasB&&!bad) return {ok:true, msg:'Giỏi quá! Nhiệt truyền được từ vật này sang vật khác và từ phần này sang phần khác của một vật.'};
+        if(hasA&&!hasB&&!bad) return {ok:false, msg:'Em đã nhận biết được nhiệt truyền giữa các vật, nhưng còn bỏ sót trường hợp nhiệt truyền trong cùng một vật.'};
+        if(hasB&&!hasA&&!bad) return {ok:false, msg:'Em đã nhận biết được nhiệt truyền trong một vật, nhưng cần nhớ nhiệt còn có thể truyền giữa các vật.'};
+        return {ok:false, msg:'Chưa chính xác! Nhiệt truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn. Nhiệt cũng có thể truyền qua các vật rắn như thìa kim loại.'};
+      }
+    },
+    {
+      id:'r1_2', level:'Nhận biết', type:'single',
+      q:'Câu 2: Chọn phát biểu KHÔNG đúng về khả năng dẫn nhiệt của các vật liệu.',
+      opts:['A. Đồng dẫn nhiệt tốt.','B. Thủy tinh dẫn nhiệt kém.','C. Không khí dẫn nhiệt kém.','D. Len dẫn nhiệt tốt.'],
+      correct:['D. Len dẫn nhiệt tốt.'],
+      fbMap:{
+        'A. Đồng dẫn nhiệt tốt.':{ok:false,msg:'Phát biểu này đúng vì đồng là kim loại. Em hãy tìm phát biểu sai nhé!'},
+        'B. Thủy tinh dẫn nhiệt kém.':{ok:false,msg:'Phát biểu này đúng vì thủy tinh dẫn nhiệt kém. Em hãy tìm phát biểu sai nhé!'},
+        'C. Không khí dẫn nhiệt kém.':{ok:false,msg:'Phát biểu này đúng vì không khí dẫn nhiệt kém. Em hãy tìm phát biểu sai nhé!'},
+        'D. Len dẫn nhiệt tốt.':{ok:true,msg:'Đúng rồi! Len dẫn nhiệt kém, nên áo len giúp em giữ ấm.'}
+      }
+    },
+    {
+      id:'r1_3', level:'Nhận biết', type:'single',
+      q:'Câu 3: Bình giữ nhiệt có tác dụng chính là gì?',
+      opts:['A. Hạn chế nhiệt truyền từ bên trong ra ngoài và từ bên ngoài vào trong.','B. Làm nước nguội nhanh hơn.','C. Làm nước nóng thêm lên.','D. Làm nhiệt truyền nhanh hơn giữa nước và môi trường bên ngoài.'],
+      correct:['A. Hạn chế nhiệt truyền từ bên trong ra ngoài và từ bên ngoài vào trong.'],
+      fbMap:{
+        'A. Hạn chế nhiệt truyền từ bên trong ra ngoài và từ bên ngoài vào trong.':{ok:true,msg:'Chính xác! Bình giữ nhiệt giúp hạn chế nhiệt truyền giữa nước bên trong và môi trường bên ngoài, nhờ đó nước nóng hoặc lạnh được giữ lâu hơn.'},
+        'B. Làm nước nguội nhanh hơn.':{ok:false,msg:'Chưa đúng! Bình giữ nhiệt có tác dụng làm nước nguội chậm hơn, vì sử dụng các vật liệu dẫn nhiệt kém để giữ nhiệt.'},
+        'C. Làm nước nóng thêm lên.':{ok:false,msg:'Chưa đúng! Bình giữ nhiệt không tạo thêm nhiệt mà chỉ giúp hạn chế nhiệt truyền ra ngoài hoặc vào bên trong bình.'},
+        'D. Làm nhiệt truyền nhanh hơn giữa nước và môi trường bên ngoài.':{ok:false,msg:'Chưa đúng! Bình giữ nhiệt giúp hạn chế nhiệt truyền giữa nước và môi trường bên ngoài.'}
+      }
+    },
+    {
+      id:'r1_4', level:'Thông hiểu', type:'single',
+      q:'Câu 4: Em cầm một cốc nước nóng bằng hai tay và cảm thấy tay ấm lên. Nhiệt đã truyền từ đâu sang đâu?',
+      opts:['A. Từ tay em sang cốc nước.','B. Từ cốc nước nóng sang tay em.','C. Không có nhiệt nào truyền đi.','D. Từ không khí xung quanh sang tay em.'],
+      correct:['B. Từ cốc nước nóng sang tay em.'],
+      fbMap:{
+        'A. Từ tay em sang cốc nước.':{ok:false,msg:'Chưa đúng! Tay em ấm lên, nghĩa là nhiệt chạy vào tay chứ không đi ra khỏi tay.'},
+        'B. Từ cốc nước nóng sang tay em.':{ok:true,msg:'Giỏi quá! Nhiệt truyền từ vật nóng hơn (cốc nước) sang vật lạnh hơn (tay em).'},
+        'C. Không có nhiệt nào truyền đi.':{ok:false,msg:'Chưa đúng! Tay thấy ấm lên chính là dấu hiệu có nhiệt đã truyền sang.'},
+        'D. Từ không khí xung quanh sang tay em.':{ok:false,msg:'Chưa đúng! Không khí không nóng bằng cốc nước, nên nhiệt đến từ cốc nước.'}
+      }
+    },
+    {
+      id:'r1_5', level:'Thông hiểu', type:'single',
+      q:'Câu 5: Hai chiếc cốc có hình dạng và kích thước giống nhau, cùng đựng một lượng nước nóng có nhiệt độ như nhau. Một cốc làm bằng kim loại, một cốc làm bằng nhựa. Khi chạm nhẹ vào bên ngoài hai chiếc cốc, em cảm thấy cốc kim loại nóng hơn. Vì sao?',
+      opts:['A. Kim loại dẫn nhiệt kém hơn nhựa.','B. Kim loại tự sinh thêm nhiệt.','C. Kim loại có khối lượng lớn hơn.','D. Kim loại dẫn nhiệt tốt hơn nhựa.'],
+      correct:['D. Kim loại dẫn nhiệt tốt hơn nhựa.'],
+      fbMap:{
+        'A. Kim loại dẫn nhiệt kém hơn nhựa.':{ok:false,msg:'Chưa đúng! Kim loại dẫn nhiệt tốt nên nhiệt truyền nhanh chứ không chậm.'},
+        'B. Kim loại tự sinh thêm nhiệt.':{ok:false,msg:'Chưa đúng! Kim loại không tự sinh ra nhiệt.'},
+        'C. Kim loại có khối lượng lớn hơn.':{ok:false,msg:'Chưa đúng! Cốc nặng hay nhẹ không làm cốc nóng hơn.'},
+        'D. Kim loại dẫn nhiệt tốt hơn nhựa.':{ok:true,msg:'Chính xác! Kim loại dẫn nhiệt tốt nên nhiệt từ nước nóng truyền ra tay rất nhanh.'}
+      }
+    },
+    {
+      id:'r1_6', level:'Thông hiểu', type:'single',
+      q:'Câu 6: Nhóm An muốn tìm hiểu xem vật liệu nào giúp giữ nước nóng lâu hơn. Nhóm chuẩn bị hai chiếc hộp có cấu tạo giống nhau, chỉ khác vật liệu làm lớp lót bên trong. Để kết quả thử nghiệm đảm bảo tính công bằng, nhóm cần thực hiện như thế nào?',
+      opts:['A. Cho lượng nước khác nhau vào mỗi hộp.','B. Đo nhiệt độ hai hộp ở lúc khác nhau.','C. Cho nước cùng lượng, cùng nhiệt độ.','D. Mở nắp một hộp, đậy nắp hộp kia.'],
+      correct:['C. Cho nước cùng lượng, cùng nhiệt độ.'],
+      fbMap:{
+        'A. Cho lượng nước khác nhau vào mỗi hộp.':{ok:false,msg:'Chưa đúng! Lượng nước khác nhau thì không so sánh công bằng được.'},
+        'B. Đo nhiệt độ hai hộp ở lúc khác nhau.':{ok:false,msg:'Chưa đúng! Cần đo ở cùng một thời điểm mới so sánh công bằng.'},
+        'C. Cho nước cùng lượng, cùng nhiệt độ.':{ok:true,msg:'Chính xác! Cùng lượng nước và cùng nhiệt độ ban đầu thì kết quả mới đáng tin cậy.'},
+        'D. Mở nắp một hộp, đậy nắp hộp kia.':{ok:false,msg:'Chưa đúng! Hai hộp phải cùng điều kiện, chỉ khác vật liệu làm hộp.'}
+      }
+    },
+    {
+      id:'r1_7', level:'Vận dụng', type:'single',
+      q:'Câu 7: Vì sao về mùa lạnh, khi chạm tay vào lan can bằng thép, em cảm thấy lạnh hơn khi chạm vào lan can bằng gỗ. Biết rằng hai lan can có nhiệt độ ban đầu như nhau. Vì sao có hiện tượng này?',
+      opts:['A. Vì thép dẫn nhiệt tốt hơn gỗ.','B. Vì thép dẫn nhiệt kém hơn gỗ.','C. Vì không khí ở gần lan can bằng thép lạnh hơn.','D. Vì không khí ở gần lan can bằng gỗ lạnh hơn.'],
+      correct:['A. Vì thép dẫn nhiệt tốt hơn gỗ.'],
+      fbMap:{
+        'A. Vì thép dẫn nhiệt tốt hơn gỗ.':{ok:true,msg:'Đúng rồi! Thép dẫn nhiệt tốt nên lấy nhiệt từ tay em nhanh hơn, tay thấy lạnh hơn.'},
+        'B. Vì thép dẫn nhiệt kém hơn gỗ.':{ok:false,msg:'Chưa đúng! Thép là kim loại nên dẫn nhiệt tốt, không phải kém.'},
+        'C. Vì không khí ở gần lan can bằng thép lạnh hơn.':{ok:false,msg:'Chưa đúng! Hai lan can cùng ở ngoài trời nên không khí xung quanh lạnh như nhau.'},
+        'D. Vì không khí ở gần lan can bằng gỗ lạnh hơn.':{ok:false,msg:'Chưa đúng! Không khí ở hai nơi gần như giống nhau, nên đây không phải nguyên nhân.'}
+      }
+    },
+    {
+      id:'r1_8', level:'Vận dụng', type:'single',
+      q:'Câu 8: Khi muốn cầm một chiếc nồi nóng, em nên sử dụng vật dụng nào?',
+      opts:['A. Một chiếc thìa kim loại.','B. Một miếng lót nồi bằng bông.','C. Một chiếc đũa kim loại.','D. Một tấm nhôm gập lại.'],
+      correct:['B. Một miếng lót nồi bằng bông.'],
+      fbMap:{
+        'A. Một chiếc thìa kim loại.':{ok:false,msg:'Chưa đúng! Kim loại dẫn nhiệt tốt nên nhiệt sẽ truyền nhanh sang tay.'},
+        'B. Một miếng lót nồi bằng bông.':{ok:true,msg:'Chính xác! Bông dẫn nhiệt kém nên hạn chế nhiệt truyền đến tay em.'},
+        'C. Một chiếc đũa kim loại.':{ok:false,msg:'Chưa đúng! Đũa kim loại dẫn nhiệt tốt nên không bảo vệ được tay.'},
+        'D. Một tấm nhôm gập lại.':{ok:false,msg:'Chưa đúng! Nhôm dẫn nhiệt tốt nên tay em vẫn bị nóng rất nhanh.'}
+      }
+    },
+    {
+      id:'r1_9', level:'Vận dụng · Điền khuyết', type:'fill1',
+      q:'Câu 9 (Điền khuyết): Tay cầm của chiếc chảo đang nấu thường làm bằng ',
+      after:' để tay em không bị nóng.',
+      choices:['nhôm','nhựa','sắt','đồng'],
+      correct:['nhựa'],
+      fbMap:{
+        'nhựa':{ok:true,msg:'Đúng rồi! Nhựa dẫn nhiệt kém nên nhiệt lên tay cầm rất chậm.'},
+        'nhôm':{ok:false,msg:'Chưa đúng! Đây là kim loại, dẫn nhiệt tốt nên tay cầm sẽ nóng nhanh.'},
+        'sắt':{ok:false,msg:'Chưa đúng! Đây là kim loại, dẫn nhiệt tốt nên tay cầm sẽ nóng nhanh.'},
+        'đồng':{ok:false,msg:'Chưa đúng! Đây là kim loại, dẫn nhiệt tốt nên tay cầm sẽ nóng nhanh.'}
+      }
+    },
+    {
+      id:'r1_10', level:'Vận dụng', type:'single',
+      q:'Câu 10: Nhóm Bình làm một chiếc hộp giữ nhiệt. Sau 30 phút, nhóm đo được nhiệt độ nước giảm nhiều hơn so với dự kiến. Nhóm nên làm gì để cải thiện sản phẩm?',
+      opts:['A. Giữ nguyên sản phẩm, không kiểm tra.','B. Kiểm tra nguyên nhân, sửa lại và thử nghiệm.','C. Bỏ qua kết quả của lần thử nghiệm.','D. Đổi sang đề tài khác để làm ngay.'],
+      correct:['B. Kiểm tra nguyên nhân, sửa lại và thử nghiệm.'],
+      fbMap:{
+        'A. Giữ nguyên sản phẩm, không kiểm tra.':{ok:false,msg:'Chưa đúng! Sản phẩm chưa đạt thì cần kiểm tra và cải thiện.'},
+        'B. Kiểm tra nguyên nhân, sửa lại và thử nghiệm.':{ok:true,msg:'Rất tốt! Sửa lại và thử nghiệm lại giúp sản phẩm ngày càng hoàn thiện hơn.'},
+        'C. Bỏ qua kết quả của lần thử nghiệm.':{ok:false,msg:'Chưa đúng! Kết quả thử nghiệm cho nhóm biết cần thay đổi điều gì.'},
+        'D. Đổi sang đề tài khác để làm ngay.':{ok:false,msg:'Chưa đúng! Bỏ dở đề tài thì sản phẩm sẽ không được cải thiện.'}
+      }
+    }
+  ],
+  2: [
+    {
+      id:'r2_1', level:'Nhận biết', type:'single',
+      q:'Câu 1: Nhóm vật liệu nào dưới đây đều dẫn nhiệt kém?',
+      opts:['A. Vàng, bạc, nhựa.','B. Sắt, bông, xốp.','C. Gỗ, bông, len.','D. Nhôm, gỗ, len.'],
+      correct:['C. Gỗ, bông, len.'],
+      fbMap:{
+        'A. Vàng, bạc, nhựa.':{ok:false,msg:'Chưa đúng! Vàng, bạc là kim loại nên dẫn nhiệt tốt.'},
+        'B. Sắt, bông, xốp.':{ok:false,msg:'Chưa đúng! Sắt là kim loại nên dẫn nhiệt tốt.'},
+        'C. Gỗ, bông, len.':{ok:true,msg:'Giỏi quá! Gỗ, bông, len đều dẫn nhiệt kém.'},
+        'D. Nhôm, gỗ, len.':{ok:false,msg:'Chưa đúng! Nhôm là kim loại nên dẫn nhiệt tốt.'}
+      }
+    },
+    {
+      id:'r2_2', level:'Nhận biết', type:'single',
+      q:'Câu 2: Sự dẫn nhiệt chỉ có thể xảy ra giữa hai vật rắn khi nào?',
+      opts:['A. Hai vật có khối lượng khác nhau.','B. Hai vật có nhiệt độ khác nhau, tiếp xúc nhau.','C. Hai vật có nhiệt độ khác nhau.','D. Hai vật có khối lượng khác nhau, tiếp xúc nhau.'],
+      correct:['B. Hai vật có nhiệt độ khác nhau, tiếp xúc nhau.'],
+      fbMap:{
+        'A. Hai vật có khối lượng khác nhau.':{ok:false,msg:'Chưa đúng! Nặng hay nhẹ không làm nhiệt truyền đi.'},
+        'B. Hai vật có nhiệt độ khác nhau, tiếp xúc nhau.':{ok:true,msg:'Chính xác! Hai vật nóng lạnh khác nhau và chạm vào nhau thì nhiệt truyền từ vật nóng sang vật lạnh.'},
+        'C. Hai vật có nhiệt độ khác nhau.':{ok:false,msg:'Chưa đúng! Hai vật nóng lạnh khác nhau là chưa đủ, các vật còn phải tiếp xúc vào nhau.'},
+        'D. Hai vật có khối lượng khác nhau, tiếp xúc nhau.':{ok:false,msg:'Chưa đúng! Tiếp xúc nhau là đúng, nhưng nặng nhẹ không làm nhiệt truyền đi. Hai vật phải nóng lạnh khác nhau.'}
+      }
+    },
+    {
+      id:'r2_3', level:'Nhận biết · Chọn 2 đáp án', type:'multi',
+      q:'Câu 3: Chọn 2 đồ vật làm bằng vật dẫn nhiệt tốt.',
+      opts:['A. Chiếc thìa nhôm.','B. Chiếc cốc nhựa.','C. Chiếc nồi sắt.','D. Chiếc khăn len.'],
+      correct:['A. Chiếc thìa nhôm.','C. Chiếc nồi sắt.'],
+      feedback:function(sel){
+        if(!sel.length) return {ok:false,msg:'Em hãy chọn 2 đồ vật làm bằng vật dẫn nhiệt tốt.'};
+        const okSet = sel.length===2 && sel.includes('A. Chiếc thìa nhôm.') && sel.includes('C. Chiếc nồi sắt.');
+        if(okSet) return {ok:true,msg:'Đúng rồi! Nhôm và sắt là kim loại nên dẫn nhiệt tốt.'};
+        return {ok:false,msg:'Chọn dư hoặc thiếu thì đáp án hiện sai. Hãy nhớ nhôm và sắt là kim loại dẫn nhiệt tốt.'};
+      }
+    },
+    {
+      id:'r2_4', level:'Thông hiểu', type:'single',
+      q:'Câu 4: Có ba cốc được đặt trong cùng một phòng: Cốc A đựng nước ấm; Cốc B đựng nước ở nhiệt độ phòng; Cốc C đựng nước và một số viên đá đang tan. Cốc nào có nhiệt độ thấp nhất?',
+      opts:['A. Cốc A.','B. Cốc B.','C. Cốc C.','D. Ba cốc có nhiệt độ như nhau.'],
+      correct:['C. Cốc C.'],
+      fbMap:{
+        'A. Cốc A.':{ok:false,msg:'Chưa chính xác! Nước ấm có nhiệt độ cao hơn nước ở nhiệt độ phòng và nước đá.'},
+        'B. Cốc B.':{ok:false,msg:'Chưa chính xác! Nước ở nhiệt độ phòng lạnh hơn nước ấm, nhưng chưa lạnh bằng nước đá đang tan.'},
+        'C. Cốc C.':{ok:true,msg:'Đúng rồi! Nước đá lạnh nhất trong ba cốc.'},
+        'D. Ba cốc có nhiệt độ như nhau.':{ok:false,msg:'Chưa chính xác! Ta so sánh được: nước đá lạnh hơn cả nước ở nhiệt độ phòng và nước ấm.'}
+      }
+    },
+    {
+      id:'r2_5', level:'Thông hiểu', type:'single',
+      q:'Câu 5: Nam nhúng một đầu thanh sắt vào cốc nước nóng. Một lúc sau, đầu còn lại của thanh sắt cũng nóng lên. Điều này cho thấy gì?',
+      opts:['A. Sắt tự sinh ra nhiệt.','B. Nhiệt truyền dọc theo thanh sắt.','C. Nước nóng làm sắt nặng hơn.','D. Nhiệt đi từ đầu lạnh sang đầu nóng.'],
+      correct:['B. Nhiệt truyền dọc theo thanh sắt.'],
+      fbMap:{
+        'A. Sắt tự sinh ra nhiệt.':{ok:false,msg:'Sắt không tự sinh ra nhiệt. Nhiệt đến từ nước nóng.'},
+        'B. Nhiệt truyền dọc theo thanh sắt.':{ok:true,msg:'Đúng rồi! Nhiệt từ nước nóng truyền dọc theo thanh sắt sang đầu kia.'},
+        'C. Nước nóng làm sắt nặng hơn.':{ok:false,msg:'Nước nóng không làm sắt nặng hơn. Đầu kia nóng lên là do nhiệt truyền đến.'},
+        'D. Nhiệt đi từ đầu lạnh sang đầu nóng.':{ok:false,msg:'Nhiệt truyền từ chỗ nóng (đầu nhúng nước) sang chỗ lạnh hơn (đầu còn lại).'}
+      }
+    },
+    {
+      id:'r2_6', level:'Thông hiểu', type:'single',
+      q:'Câu 6: Em muốn biết chính xác nhiệt độ của cốc nước nóng. Em nên làm thế nào?',
+      opts:['A. Sờ tay vào nước.','B. Dùng nhiệt kế đo.','C. Nhìn hơi bốc lên.','D. Nhìn màu của nước.'],
+      correct:['B. Dùng nhiệt kế đo.'],
+      fbMap:{
+        'A. Sờ tay vào nước.':{ok:false,msg:'Tay chỉ cảm nhận được nóng hay lạnh, không biết chính xác, lại dễ bị bỏng.'},
+        'B. Dùng nhiệt kế đo.':{ok:true,msg:'Đúng rồi! Nhiệt kế cho biết chính xác nhiệt độ của nước.'},
+        'C. Nhìn hơi bốc lên.':{ok:false,msg:'Hơi bốc lên chỉ cho biết nước khá nóng, chưa biết chính xác bao nhiêu độ.'},
+        'D. Nhìn màu của nước.':{ok:false,msg:'Màu nước không thay đổi theo nhiệt độ nên không cho em biết gì.'}
+      }
+    },
+    {
+      id:'r2_7', level:'Vận dụng', type:'single',
+      q:'Câu 7: Một gia đình muốn hạn chế nhiệt từ ánh nắng truyền qua mái nhà vào những ngày nắng nóng. Trong các vật liệu sau, vật liệu nào phù hợp nhất để làm lớp cách nhiệt phía dưới mái nhà?',
+      opts:['A. Tấm đồng.','B. Tấm nhôm.','C. Tấm xốp cách nhiệt.','D. Tấm sắt.'],
+      correct:['C. Tấm xốp cách nhiệt.'],
+      fbMap:{
+        'A. Tấm đồng.':{ok:false,msg:'Chưa đúng! Đồng dẫn nhiệt tốt nên không phù hợp để hạn chế nhiệt truyền qua mái nhà.'},
+        'B. Tấm nhôm.':{ok:false,msg:'Chưa đúng! Nhôm là kim loại dẫn nhiệt tốt.'},
+        'C. Tấm xốp cách nhiệt.':{ok:true,msg:'Chính xác! Xốp dẫn nhiệt kém, giúp hạn chế nhiệt truyền từ bên ngoài vào nhà.'},
+        'D. Tấm sắt.':{ok:false,msg:'Chưa đúng! Sắt dẫn nhiệt tốt hơn xốp nên không phải lựa chọn phù hợp nhất.'}
+      }
+    },
+    {
+      id:'r2_8', level:'Vận dụng', type:'single',
+      q:'Câu 8: Mẹ đang ủi quần áo. Mặt đế của bàn ủi cần truyền nhiệt nhanh sang quần áo. Mặt đế bàn ủi nên làm bằng vật liệu nào?',
+      opts:['A. Tấm gỗ.','B. Tấm nhựa.','C. Tấm cao su.','D. Tấm nhôm.'],
+      correct:['D. Tấm nhôm.'],
+      fbMap:{
+        'A. Tấm gỗ.':{ok:false,msg:'Chưa đúng! Gỗ dẫn nhiệt kém nên nhiệt truyền sang quần áo rất chậm.'},
+        'B. Tấm nhựa.':{ok:false,msg:'Chưa đúng! Nhựa dẫn nhiệt kém và dễ bị chảy khi nóng.'},
+        'C. Tấm cao su.':{ok:false,msg:'Chưa đúng! Cao su dẫn nhiệt kém nên quần áo khó được làm phẳng.'},
+        'D. Tấm nhôm.':{ok:true,msg:'Chính xác! Nhôm dẫn nhiệt tốt nên nhiệt truyền nhanh sang quần áo.'}
+      }
+    },
+    {
+      id:'r2_9', level:'Vận dụng · Điền khuyết', type:'fill2',
+      q:'Câu 9: Khi vận chuyển kem trong những ngày nắng nóng, người bán thường đặt hộp kem vào thùng làm bằng vật liệu ',
+      mid:'. Vì vật liệu này dẫn nhiệt ',
+      after:', giúp hạn chế nhiệt từ môi trường bên ngoài truyền vào hộp kem.',
+      choices1:['nhôm','xốp'],
+      choices2:['kém','mạnh','tốt'],
+      correct:['xốp','kém']
+    },
+    {
+      id:'r2_10', level:'Vận dụng cao · Chọn 2 đáp án', type:'multi',
+      q:'Câu 10: Bạn Việt muốn làm một chiếc hộp giúp giữ thức ăn nóng lâu hơn khi mang đi dã ngoại. Minh dự định sử dụng một số vật liệu để lót bên ngoài hộp đựng thức ăn. Em hãy giúp Việt chọn hai vật liệu phù hợp để giúp giữ thức ăn nóng lâu hơn nhé.',
+      opts:['A. Tấm sắt mỏng','B. Mút xốp','C. Tấm đồng mỏng','D. Len (vải len dày)'],
+      correct:['B. Mút xốp','D. Len (vải len dày)'],
+      feedback:function(sel){
+        if(!sel.length) return {ok:false,msg:'Em hãy chọn hai vật liệu phù hợp.'};
+        if(sel.includes('A. Tấm sắt mỏng')&&sel.length===1) return {ok:false,msg:'Chưa đúng! Sắt là kim loại dẫn nhiệt tốt, nhiệt từ thức ăn sẽ truyền ra ngoài rất nhanh.'};
+        if(sel.includes('C. Tấm đồng mỏng')&&sel.length===1) return {ok:false,msg:'Chưa đúng! Đồng là kim loại dẫn nhiệt rất tốt, nhiệt từ thức ăn sẽ truyền ra ngoài nhanh nên không giữ nóng được.'};
+        if(sel.length===2&&sel.includes('B. Mút xốp')&&sel.includes('D. Len (vải len dày)')) return {ok:true,msg:'Chính xác! Mút xốp và len dẫn nhiệt kém nên nhiệt từ thức ăn khó truyền ra ngoài, giúp thức ăn nóng lâu hơn.'};
+        return {ok:false,msg:'Chưa đúng! Hãy chọn hai vật liệu dẫn nhiệt kém (mút xốp và len dày) để giữ thức ăn nóng lâu hơn.'};
+      }
+    }
+  ]
+};
+
+let currentReviewSet = 1;
+state.reviewAnswers = state.reviewAnswers || {};
+state.reviewSolved = state.reviewSolved || {};
+
+function switchReviewSet(setNum){
+  currentReviewSet = setNum;
+  $('tabRev1')?.classList.toggle('active', setNum===1);
+  $('tabRev2')?.classList.toggle('active', setNum===2);
+  renderReviewList();
+}
+
+function updateReviewScore(){
+  const total = REVIEW_DATA[1].length + REVIEW_DATA[2].length;
+  const doneCount = Object.values(state.reviewSolved || {}).filter(Boolean).length;
+  if($('reviewScoreBox')) $('reviewScoreBox').textContent = 'Tiến độ hoàn thành ôn tập: ' + doneCount + ' / ' + total + ' câu đúng';
+}
+
+function renderReviewList(){
+  const box = $('reviewContainer');
+  if(!box) return;
+  const list = REVIEW_DATA[currentReviewSet] || [];
+  box.innerHTML = list.map(item => {
+    const solved = !!state.reviewSolved[item.id];
+    const saved = state.reviewAnswers[item.id];
+    let bodyHtml = '';
+    if(item.type==='single'){
+      bodyHtml = item.opts.map((op, i) => {
+        const checked = saved === op ? 'checked' : '';
+        const dis = solved ? 'disabled' : '';
+        return '<label class="option"><input type="radio" name="'+item.id+'" value="'+op.replace(/"/g,'&quot;')+'" '+checked+' '+dis+'/> '+op+'</label>';
+      }).join('');
+    } else if(item.type==='multi'){
+      const arr = Array.isArray(saved) ? saved : [];
+      bodyHtml = item.opts.map(op => {
+        const checked = arr.includes(op) ? 'checked' : '';
+        const dis = solved ? 'disabled' : '';
+        return '<label class="option"><input type="checkbox" name="'+item.id+'" value="'+op.replace(/"/g,'&quot;')+'" '+checked+' '+dis+'/> '+op+'</label>';
+      }).join('');
+    } else if(item.type==='fill1'){
+      const val = saved || '';
+      const dis = solved ? 'disabled' : '';
+      const optsHtml = '<option value="">-- Chọn từ --</option>' + item.choices.map(c => '<option value="'+c+'" '+(val===c?'selected':'')+'>'+c+'</option>').join('');
+      bodyHtml = '<p>'+item.q+'<select id="'+item.id+'_s1" class="inline-select" '+dis+'>'+optsHtml+'</select>'+item.after+'</p>';
+    } else if(item.type==='fill2'){
+      const arr = Array.isArray(saved) ? saved : ['',''];
+      const dis = solved ? 'disabled' : '';
+      const o1 = '<option value="">-- Chọn vật liệu --</option>' + item.choices1.map(c => '<option value="'+c+'" '+(arr[0]===c?'selected':'')+'>'+c+'</option>').join('');
+      const o2 = '<option value="">-- Chọn tính chất --</option>' + item.choices2.map(c => '<option value="'+c+'" '+(arr[1]===c?'selected':'')+'>'+c+'</option>').join('');
+      bodyHtml = '<p>'+item.q+'<select id="'+item.id+'_s1" class="inline-select" '+dis+'>'+o1+'</select>'+item.mid+'<select id="'+item.id+'_s2" class="inline-select" '+dis+'>'+o2+'</select>'+item.after+'</p>';
+    }
+    const fbText = saved ? evaluateReviewItem(item, saved, true).html : '';
+    const btnText = solved ? '✓ Đã trả lời đúng' : 'Kiểm tra đáp án';
+    const btnDis = solved ? 'disabled' : '';
+    return '<div class="quiz-item"><div class="q-badge">'+item.level+'</div><p><b>'+item.q+'</b></p>'+bodyHtml+'<div class="feedback" id="'+item.id+'_fb">'+fbText+'</div><button type="button" class="btn" '+btnDis+' onclick="submitReviewItem(''+item.id+'')">'+btnText+'</button></div>';
+  }).join('');
+  updateReviewScore();
+}
+
+function evaluateReviewItem(item, val){
+  if(item.type==='single'){
+    const info = item.fbMap[val] || {ok:false,msg:'Chưa chính xác.'};
+    return {ok:info.ok, html:'<span class="'+(info.ok?'ok':'bad')+'">'+(info.ok?'✓ ':'✗ ')+info.msg+'</span>'};
+  }
+  if(item.type==='multi'){
+    const arr = Array.isArray(val) ? val : [];
+    const res = item.feedback(arr);
+    return {ok:res.ok, html:'<span class="'+(res.ok?'ok':'bad')+'">'+(res.ok?'✓ ':'✗ ')+res.msg+'</span>'};
+  }
+  if(item.type==='fill1'){
+    if(!val) return {ok:false, html:'<span class="bad">✗ Em hãy chọn một từ để điền vào chỗ trống.</span>'};
+    const info = item.fbMap[val];
+    return {ok:info.ok, html:'<span class="'+(info.ok?'ok':'bad')+'">'+(info.ok?'✓ ':'✗ ')+info.msg+'</span>'};
+  }
+  if(item.type==='fill2'){
+    const a = Array.isArray(val) ? val[0] : '';
+    const b = Array.isArray(val) ? val[1] : '';
+    if(!a || !b) return {ok:false, html:'<span class="bad">✗ Em hãy chọn đủ cả hai chỗ trống.</span>'};
+    if(a==='xốp' && b==='kém') return {ok:true, html:'<span class="ok">✓ Chính xác! Xốp dẫn nhiệt kém nên hạn chế nhiệt từ bên ngoài truyền vào hộp kem, giúp kem lâu tan hơn.</span>'};
+    if(a==='xốp' && b==='tốt') return {ok:false, html:'<span class="bad">✗ Chưa đúng! Xốp có khả năng dẫn nhiệt kém, không phải dẫn nhiệt tốt.</span>'};
+    if(a==='nhôm' && b==='tốt') return {ok:false, html:'<span class="bad">✗ Chưa đúng! Nhôm dẫn nhiệt tốt nên nhiệt từ môi trường bên ngoài có thể truyền vào hộp kem nhanh hơn.</span>'};
+    if(a==='nhôm' && b==='kém') return {ok:false, html:'<span class="bad">✗ Chưa đúng! Nhôm là kim loại có khả năng dẫn nhiệt tốt, không phải dẫn nhiệt kém.</span>'};
+    return {ok:false, html:'<span class="bad">✗ Chưa đúng! Hãy kiểm tra lại tính dẫn nhiệt của vật liệu.</span>'};
+  }
+  return {ok:false, html:''};
+}
+
+function submitReviewItem(id){
+  const item = [...REVIEW_DATA[1], ...REVIEW_DATA[2]].find(x => x.id === id);
+  if(!item) return;
+  let val = null;
+  if(item.type==='single'){
+    const el = document.querySelector('input[name="'+id+'"]:checked');
+    if(!el){toast('Em hãy chọn một đáp án trước nhé.');return;}
+    val = el.value;
+  } else if(item.type==='multi'){
+    val = [...document.querySelectorAll('input[name="'+id+'"]:checked')].map(x => x.value);
+  } else if(item.type==='fill1'){
+    val = $(id+'_s1')?.value || '';
+  } else if(item.type==='fill2'){
+    val = [$(id+'_s1')?.value || '', $(id+'_s2')?.value || ''];
+  }
+  state.reviewAnswers[id] = val;
+  const ev = evaluateReviewItem(item, val);
+  if($(id+'_fb')) $(id+'_fb').innerHTML = ev.html;
+  if(ev.ok){
+    state.reviewSolved[id] = true;
+    renderReviewList();
+  }
+  saveProgress();
+}
+
+// --- Khoa học quanh ta (s25) ---
+const EXPAND_TOPICS = {
+  roof: {
+    title: '1. Vì sao mái nhà có thể được lắp thêm lớp cách nhiệt? ("Ngôi nhà mát hơn")',
+    img: 'roof_insulation.png',
+    points: [
+      'Mái nhà, đặc biệt là mái tôn, có thể nóng lên khi tiếp xúc với ánh nắng.',
+      'Một số ngôi nhà sử dụng thêm vật liệu cách nhiệt dưới mái.',
+      'Lớp vật liệu này giúp hạn chế nhiệt truyền từ mái nhà vào không gian bên trong.'
+    ],
+    deep: '<b>Kiến thức mở rộng &amp; triển khai sâu:</b> Vật liệu dẫn nhiệt kém (như mút xốp, bông cách nhiệt, tấm cách nhiệt phản xạ) được ứng dụng trong xây dựng để làm chậm dòng nhiệt truyền từ mái nóng xuống phòng ở, giúp không gian bên trong mát mẻ và dễ chịu hơn vào những ngày nắng gắt.'
+  },
+  glass: {
+    title: '2. Vì sao cửa kính của một số tòa nhà có hai lớp? ("Cửa kính hai lớp")',
+    img: 'double_glass.png',
+    points: [
+      'Một số cửa sổ được thiết kế với hai lớp kính và khoảng không khí ở giữa.',
+      'Lớp không khí nằm giữa hai tấm kính góp phần làm chậm sự truyền nhiệt.',
+      'Thiết kế này giúp hạn chế trao đổi nhiệt giữa bên trong và bên ngoài ngôi nhà.'
+    ],
+    deep: '<b>Kiến thức mở rộng &amp; triển khai sâu:</b> Không chỉ lựa chọn vật liệu, người ta còn có thể thiết kế cấu tạo sản phẩm để hạn chế sự truyền nhiệt. Không khí là chất khí dẫn nhiệt kém; khi được giữ trong khe giữa hai lớp kính, nó đóng vai trò như một lớp đệm cản nhiệt hiệu quả.'
+  }
+};
+
+let activeExpandKey = 'roof';
+function selectExpandTopic(key){
+  activeExpandKey = key;
+  $('cardRoof')?.classList.toggle('active', key==='roof');
+  $('cardGlass')?.classList.toggle('active', key==='glass');
+  const d = EXPAND_TOPICS[key];
+  const box = $('expandDetailBox');
+  if(!d || !box) return;
+  box.innerHTML = '<h3>'+d.title+'</h3><ul>'+d.points.map(p=>'<li>'+p+'</li>').join('')+'</ul><div class="deep-note">'+d.deep+'</div>';
+}
+
+// Hook into navigate and saveProgress/loadProgress
+const _origNavigate = navigate;
+navigate = function(n){
+  _origNavigate(n);
+  if(Number(n)===24) renderReviewList();
+  if(Number(n)===25) selectExpandTopic(activeExpandKey);
+};
+
+const _origSaveProgress = saveProgress;
+saveProgress = function(){
+  _origSaveProgress();
+  try{
+    const cur = JSON.parse(localStorage.getItem('stemProgressV10')||'{}');
+    cur.reviewAnswers = state.reviewAnswers || {};
+    cur.reviewSolved = state.reviewSolved || {};
+    localStorage.setItem('stemProgressV10', JSON.stringify(cur));
+  }catch(e){}
+};
+
+const _origLoadProgress = loadProgress;
+loadProgress = function(){
+  _origLoadProgress();
+  try{
+    const saved = localStorage.getItem('stemProgressV10');
+    const x = saved ? JSON.parse(saved) : null;
+    if(x){
+      state.reviewAnswers = x.reviewAnswers || {};
+      state.reviewSolved = x.reviewSolved || {};
+    }
+  }catch(e){}
+};
+</script></body></html>
